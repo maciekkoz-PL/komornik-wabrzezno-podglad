@@ -621,7 +621,7 @@ dd {
 .plinth-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px 28px;
+  gap: 16px;
 }
 
 .plinth-col {
@@ -630,11 +630,10 @@ dd {
   justify-content: space-between;
   gap: 10px;
   min-width: 0;
-}
-
-.plinth-col + .plinth-col {
-  padding-left: 26px;
-  border-left: 1px solid var(--hairline-dark);
+  background-color: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(200, 164, 93, 0.18);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
 }
 
 .plinth-col__title {
@@ -775,15 +774,14 @@ dd {
   max-width: 60ch;
 }
 
-/* Editorial Topic Index (6 indexable subpages replacing home tabs) */
+/* Editorial Topic Tile-Buttons (6 indexable subpages) */
 .topic-index {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 28px;
-  border-bottom: 1px solid var(--hairline);
+  gap: 12px;
 }
 
 .topic-index li {
@@ -794,14 +792,22 @@ dd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
-  border-top: 1px solid var(--hairline);
-  padding: 16px 4px;
-  min-height: 56px;
+  background-color: var(--surface-page);
+  border: 1px solid rgba(9, 26, 46, 0.09);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  min-height: 58px;
   text-decoration: none;
   color: var(--ink-primary);
-  transition: color 180ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 200ms var(--ease-out-expo);
+}
+
+.topic-link:hover {
+  background-color: var(--surface-stone);
+  border-color: rgba(124, 91, 32, 0.30);
+  transform: translateY(-1px);
 }
 
 .topic-link__text {
@@ -812,17 +818,17 @@ dd {
 }
 
 .topic-link__title {
-  font-family: var(--font-heading);
-  font-size: 1.32rem;
-  font-weight: 600;
-  line-height: 1.2;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.28;
   color: var(--ink-primary);
   transition: color 180ms ease;
 }
 
 .topic-link__desc {
-  font-size: 0.85rem;
-  line-height: 1.45;
+  font-size: 0.825rem;
+  line-height: 1.42;
   color: var(--ink-secondary);
 }
 
@@ -837,7 +843,7 @@ dd {
 }
 
 .topic-link:hover .topic-link__arrow {
-  transform: translateX(4px);
+  transform: translateX(3px);
 }
 
 /* Subpage Hero + Breadcrumb + CTA Band */
@@ -1207,7 +1213,6 @@ dd {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 32px;
-  border-bottom: 1px solid var(--hairline);
   align-items: start;
 }
 
@@ -1215,8 +1220,12 @@ dd {
   background-color: transparent;
   border-radius: 0;
   box-shadow: none;
-  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
   overflow: visible;
+}
+
+.faq-item:nth-child(-n+2) {
+  border-top: 1px solid var(--hairline);
 }
 
 .faq-item__summary {
@@ -1228,10 +1237,10 @@ dd {
   padding: 13px 0;
   min-height: 48px;
   cursor: pointer;
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
   font-weight: 600;
-  line-height: 1.32;
+  line-height: 1.38;
   color: var(--ink-primary);
 }
 
@@ -1421,12 +1430,6 @@ dd {
   color: var(--ink-secondary);
 }
 
-.map-info__meta {
-  font-size: 0.84375rem;
-  font-weight: 500;
-  color: var(--ink-secondary);
-}
-
 /* Interactive Mini Google Map */
 .mini-map-box {
   position: relative;
@@ -1468,11 +1471,6 @@ dd {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-}
-
-.map-gps-note {
-  font-size: 0.8125rem;
-  color: var(--ink-secondary);
 }
 
 /* Native <dialog> Expanded Map Modal */
@@ -1668,7 +1666,7 @@ dd {
 
   .topic-index {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 22px;
+    gap: 10px;
   }
 
   .plinth-grid,
@@ -1680,11 +1678,8 @@ dd {
     grid-template-columns: 1fr;
   }
 
-  .plinth-col + .plinth-col {
-    padding-left: 0;
-    padding-top: 18px;
-    border-left: 0;
-    border-top: 1px solid var(--hairline-dark);
+  .faq-item:nth-child(2) {
+    border-top: 0;
   }
 
   .site-footer__inner {
@@ -1821,11 +1816,8 @@ dd {
   }
 
   .plinth-col {
-    gap: 6px;
-  }
-
-  .plinth-col + .plinth-col {
-    padding-top: 10px;
+    padding: 14px 16px;
+    gap: 7px;
   }
 
   .plinth-col__title {
@@ -1881,18 +1873,19 @@ dd {
 
   .topic-index {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 14px;
+    gap: 8px;
   }
 
   .topic-link {
-    padding: 10px 0;
-    min-height: 48px;
-    gap: 6px;
+    padding: 11px 12px;
+    min-height: 52px;
+    gap: 8px;
   }
 
   .topic-link__title {
-    font-size: 1.06rem;
-    line-height: 1.22;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.26;
   }
 
   .topic-link__desc {
@@ -1900,7 +1893,6 @@ dd {
   }
 
   .faq-item__summary {
-    font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 600;
     line-height: 1.35;
@@ -1932,10 +1924,6 @@ dd {
 
   .map-info__note {
     font-size: 0.84rem;
-  }
-
-  .map-info__meta {
-    font-size: 0.78rem;
   }
 
   .systems-grid {
