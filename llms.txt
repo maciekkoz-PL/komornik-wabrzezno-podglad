@@ -65,6 +65,15 @@ Ponadto wierzyciel ma prawo wyboru komornika na obszarze właściwości Sądu Ap
 - [Wniosek o wszczęcie egzekucji — alimenty](https://wabrzezno-komornik.pl/dokumenty/wniosek-o-wszczecie-egzekucji-alimenty.odt)
 - [Wniosek o dokonanie doręczenia korespondencji](https://wabrzezno-komornik.pl/dokumenty/wniosek-o-dokonanie-doreczenia.odt)
 
+## Podstrony serwisu
+
+- [Dla wierzyciela — wszczęcie egzekucji](https://wabrzezno-komornik.pl/dla-wierzyciela/): Wymagane dokumenty, wniosek egzekucyjny, prawo wyboru komornika, koszty i poszukiwanie majątku dłużnika.
+- [Egzekucja alimentów](https://wabrzezno-komornik.pl/alimenty/): Wszczęcie egzekucji świadczeń alimentacyjnych bez opłat dla wierzyciela oraz zaświadczenie do Funduszu Alimentacyjnego (MOPS/GOPS).
+- [Doręczenie korespondencji sądowej](https://wabrzezno-komornik.pl/doreczenie-korespondencji/): Osobiste doręczanie pism na podstawie art. 139¹ § 1 k.p.c. (60 zł) oraz ustalenie adresu zamieszkania (40 zł).
+- [Wzory pism do pobrania](https://wabrzezno-komornik.pl/wzory-pism/): Oficjalne formularze wniosków egzekucyjnych i wniosku o doręczenie w formacie ODT.
+- [Licytacje komornicze Wąbrzeźno](https://wabrzezno-komornik.pl/licytacje/): Obwieszczenia o licytacjach nieruchomości i ruchomości oraz zasady udziału w e-licytacji.
+- [O kancelarii i właściwość miejscowa](https://wabrzezno-komornik.pl/kancelaria/): Obszar właściwości Sądu Rejonowego w Wąbrzeźnie oraz obsługiwane systemy teleinformatyczne.
+
 ## Przydatne linki
 
 - [Strona główna kancelarii](https://wabrzezno-komornik.pl/)

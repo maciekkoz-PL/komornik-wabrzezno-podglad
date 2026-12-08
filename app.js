@@ -1,10 +1,9 @@
 /**
  * Komornik Sądowy przy Sądzie Rejonowym w Wąbrzeźnie — Karolina Pokora-Urbańska
  * 1. Live office status in Europe/Warsaw timezone
- * 2. WAI-ARIA tabs + URL hash deep-linking + footer/in-page shortcut activation
- * 3. One-click clipboard copy with fallback & ARIA live toast confirmation
- * 4. Native <dialog> expandable Google Map modal with focus restoration
- * 5. Accessible mobile navigation drawer
+ * 2. One-click clipboard copy with fallback & ARIA live toast confirmation
+ * 3. Native <dialog> expandable Google Map modal with focus restoration
+ * 4. Accessible mobile navigation drawer
  */
 
 (function () {
@@ -64,85 +63,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Accessible WAI-ARIA Tabs + Hash & Anchor Synchronization
-     ------------------------------------------------------------------------ */
-  function initTabs() {
-    const tablist = document.querySelector('[role="tablist"]');
-    if (!tablist) return;
-
-    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-    const panels = tabs.map((tab) =>
-      document.getElementById(tab.getAttribute('aria-controls'))
-    );
-
-    function activateTab(tab, moveFocus, syncUrl) {
-      tabs.forEach((t, idx) => {
-        const selected = t === tab;
-        t.setAttribute('aria-selected', String(selected));
-        t.setAttribute('tabindex', selected ? '0' : '-1');
-        if (panels[idx]) {
-          panels[idx].hidden = !selected;
-        }
-      });
-      if (syncUrl && window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', '#' + tab.id);
-      }
-      if (moveFocus) {
-        tab.focus();
-      }
-    }
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => {
-        activateTab(tab, false, true);
-      });
-
-      tab.addEventListener('keydown', (e) => {
-        let nextIndex = null;
-        if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
-        if (e.key === 'ArrowLeft')
-          nextIndex = (index - 1 + tabs.length) % tabs.length;
-        if (e.key === 'Home') nextIndex = 0;
-        if (e.key === 'End') nextIndex = tabs.length - 1;
-
-        if (nextIndex !== null) {
-          e.preventDefault();
-          activateTab(tabs[nextIndex], true, true);
-        }
-      });
-    });
-
-    // Activate corresponding tab when clicking header/footer links (#tab-*)
-    document.querySelectorAll('a[href^="#tab-"]').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        const targetId = link.getAttribute('href').slice(1);
-        const matchingTab = tabs.find((t) => t.id === targetId);
-        if (matchingTab) {
-          e.preventDefault();
-          activateTab(matchingTab, false, true);
-          const section = document.getElementById('sprawy');
-          if (section) section.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    });
-
-    function syncFromHash() {
-      const hash = window.location.hash.replace('#', '');
-      if (!hash) return;
-      const matchingTab = tabs.find((t) => t.id === hash);
-      if (matchingTab) {
-        activateTab(matchingTab, false, false);
-        const section = document.getElementById('sprawy');
-        if (section) section.scrollIntoView();
-      }
-    }
-
-    window.addEventListener('hashchange', syncFromHash);
-    syncFromHash();
-  }
-
-  /* ------------------------------------------------------------------------
-     3. One-Click Clipboard Copy + ARIA Live Toast
+     2. One-Click Clipboard Copy + ARIA Live Toast
      ------------------------------------------------------------------------ */
   function initCopyButtons() {
     const toast = document.getElementById('copy-toast');
@@ -209,7 +130,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Expandable Mini Google Map Modal (<dialog>)
+     3. Expandable Mini Google Map Modal (<dialog>)
      ------------------------------------------------------------------------ */
   function initMapModal() {
     const modal = document.getElementById('map-modal');
@@ -250,7 +171,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Mobile Navigation Drawer
+     4. Mobile Navigation Drawer
      ------------------------------------------------------------------------ */
   function initMobileNav() {
     const toggle = document.getElementById('nav-toggle');
@@ -281,7 +202,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     updateOfficeStatus();
-    initTabs();
     initCopyButtons();
     initMapModal();
     initMobileNav();
