@@ -11,12 +11,13 @@
 
   /* ------------------------------------------------------------------------
      1. Live Office Status (Europe/Warsaw)
-     Mon: 8:30–17:00 | Tue–Fri: 8:30–15:15 | Sat–Sun: Closed
+     Mon: 8:30–17:00 | Tue–Fri: 8:30–15:15 | Hidden when closed
      ------------------------------------------------------------------------ */
   function updateOfficeStatus() {
+    const statusWrap = document.getElementById('office-status');
     const statusTextEl = document.getElementById('office-status-text');
     const statusDotEl = document.getElementById('office-status-dot');
-    if (!statusTextEl || !statusDotEl) return;
+    if (!statusWrap || !statusTextEl || !statusDotEl) return;
 
     try {
       const parts = new Intl.DateTimeFormat('pl-PL', {
@@ -34,13 +35,11 @@
       const mins = hour * 60 + minute;
 
       let isOpen = false;
-      let label = 'Kancelaria nieczynna';
+      let label = '';
 
       if (day.startsWith('pon')) {
         isOpen = mins >= 8 * 60 + 30 && mins < 17 * 60;
-        label = isOpen
-          ? 'Kancelaria czynna dziś do 17:00'
-          : 'Kancelaria nieczynna (poniedziałek: 8:30–17:00)';
+        if (isOpen) label = 'Kancelaria czynna dziś do 17:00';
       } else if (
         day.startsWith('wt') ||
         day.startsWith('śr') ||
@@ -48,17 +47,20 @@
         day.startsWith('pt')
       ) {
         isOpen = mins >= 8 * 60 + 30 && mins < 15 * 60 + 15;
-        label = isOpen
-          ? 'Kancelaria czynna dziś do 15:15'
-          : 'Kancelaria nieczynna (wt.–pt.: 8:30–15:15)';
-      } else {
-        label = 'Kancelaria nieczynna w weekend (poniedziałek od 8:30)';
+        if (isOpen) label = 'Kancelaria czynna dziś do 15:15';
       }
 
-      statusTextEl.textContent = label;
-      statusDotEl.classList.toggle('status-dot--open', isOpen);
+      if (isOpen) {
+        statusTextEl.textContent = label;
+        statusDotEl.classList.add('status-dot--open');
+        statusWrap.hidden = false;
+      } else {
+        statusWrap.hidden = true;
+        statusTextEl.textContent = '';
+      }
     } catch (_) {
-      statusTextEl.textContent = 'Pon. 8:30–17:00, Wt.–Pt. 8:30–15:15';
+      statusWrap.hidden = true;
+      statusTextEl.textContent = '';
     }
   }
 

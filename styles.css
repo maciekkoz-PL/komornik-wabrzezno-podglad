@@ -205,6 +205,10 @@ dd {
   font-weight: 600;
 }
 
+.utility-bar__status[hidden] {
+  display: none;
+}
+
 .status-dot {
   width: 9px;
   height: 9px;
@@ -654,6 +658,12 @@ dd {
   font-weight: 600;
 }
 
+.plinth-inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+}
+
 .plinth-col__body a {
   color: var(--ink-on-navy);
   text-decoration-color: rgba(246, 245, 240, 0.35);
@@ -728,7 +738,7 @@ dd {
    5. Sections, Editorial Topic Index & Subpage Layouts
    ========================================================================== */
 .section {
-  padding-block: clamp(32px, 3.8vw, 44px);
+  padding: clamp(32px, 3.8vw, 44px) 0;
 }
 
 .section--paper {
@@ -737,6 +747,10 @@ dd {
 
 .section--stone {
   background-color: var(--surface-stone);
+}
+
+.section--divided {
+  border-top: 1px solid var(--hairline);
 }
 
 .section__header {
@@ -1188,19 +1202,21 @@ dd {
   line-height: 1.38;
 }
 
-/* Compact FAQ Grid inside FAQ Tab */
+/* Architectural Hairline FAQ Grid */
 .faq-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 0 32px;
+  border-bottom: 1px solid var(--hairline);
   align-items: start;
 }
 
 .faq-item {
-  background-color: var(--surface-paper);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-ambient);
-  overflow: hidden;
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  border-top: 1px solid var(--hairline);
+  overflow: visible;
 }
 
 .faq-item__summary {
@@ -1209,13 +1225,13 @@ dd {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 18px;
-  min-height: 50px;
+  padding: 13px 0;
+  min-height: 48px;
   cursor: pointer;
   font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 600;
-  line-height: 1.38;
+  line-height: 1.32;
   color: var(--ink-primary);
 }
 
@@ -1224,27 +1240,27 @@ dd {
 }
 
 .faq-item__chevron {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-stone);
-  color: var(--ink-primary);
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--brass-on-light);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 220ms var(--ease-out-expo), background-color 180ms ease, color 180ms ease;
+  transition: transform 220ms var(--ease-out-expo), color 180ms ease;
 }
 
 .faq-item[open] .faq-item__chevron {
   transform: rotate(180deg);
-  background-color: var(--surface-navy);
-  color: var(--ink-on-navy);
+  background-color: transparent;
+  color: var(--ink-primary);
 }
 
 .faq-item__body {
-  padding: 0 18px 14px;
-  font-size: 0.875rem;
+  padding: 0 0 14px;
+  font-size: 0.9rem;
   color: var(--ink-secondary);
   line-height: 1.55;
 }
@@ -1377,56 +1393,38 @@ dd {
 }
 
 /* ==========================================================================
-   7. Kontakt, Dane Rejestrowe & Powiększana Mini-Mapa
+   7. Dojazd i Mapa (Unboxed Editorial Map + Powiększana Mini-Mapa)
    ========================================================================== */
-.contact-grid {
+.map-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(18px, 3vw, 28px);
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(18px, 3vw, 32px);
+  align-items: center;
 }
 
-.sanctuary-card {
-  background-color: var(--surface-paper);
-  border-radius: var(--radius-xl);
-  padding: clamp(20px, 2.6vw, 26px);
-  box-shadow: var(--shadow-ambient);
+.map-info {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
+  gap: 10px;
 }
 
-.sanctuary-card h3 {
-  font-size: 1.4rem;
-  margin-bottom: 10px;
+.map-info__address {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  line-height: 1.2;
+  color: var(--ink-primary);
 }
 
-.detail-grid {
-  display: grid;
-  grid-template-columns: minmax(120px, 150px) minmax(0, 1fr);
-  gap: 7px 14px;
-  margin: 0;
-}
-
-.detail-grid dt {
-  font-size: 0.84375rem;
-  font-weight: 600;
+.map-info__note {
+  font-size: 0.9375rem;
+  line-height: 1.52;
   color: var(--ink-secondary);
 }
 
-.detail-grid dd {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--ink-primary);
-  word-break: break-word;
-}
-
-.iban-inline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
+.map-info__meta {
+  font-size: 0.84375rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
 }
 
 /* Interactive Mini Google Map */
@@ -1436,7 +1434,7 @@ dd {
   overflow: hidden;
   height: 225px;
   background-color: var(--surface-stone);
-  box-shadow: inset 0 0 0 1px rgba(9, 26, 46, 0.06);
+  box-shadow: var(--shadow-ambient);
 }
 
 .mini-map-box__fallback {
@@ -1641,7 +1639,7 @@ dd {
 }
 
 /* ==========================================================================
-   9. Responsive Breakpoints (1080px, 1060px, 640px, 360px)
+   9. Responsive Breakpoints (1080px, 1060px, 640px)
    ========================================================================== */
 @media (max-width: 1080px) {
   .nav-desktop {
@@ -1677,7 +1675,7 @@ dd {
   .panel-split,
   .doc-list,
   .auction-band,
-  .contact-grid,
+  .map-layout,
   .faq-grid {
     grid-template-columns: 1fr;
   }
@@ -1704,7 +1702,7 @@ dd {
   }
 
   .utility-bar {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     padding-block: 6px;
   }
 
@@ -1741,25 +1739,25 @@ dd {
   }
 
   .hero__upper-inner {
-    padding-block: 20px 22px;
+    padding-block: 16px 18px;
     min-height: 0;
   }
 
   .hero__copy {
-    max-width: calc(100% - 122px);
+    max-width: calc(100% - 114px);
   }
 
   .hero__title {
-    font-size: 1.68rem;
+    font-size: 1.52rem;
     line-height: 1.12;
     text-transform: none;
     letter-spacing: 0;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .hero__office-sub {
-    font-size: 1rem;
-    line-height: 1.35;
+    font-size: 0.95rem;
+    line-height: 1.32;
     margin-bottom: 0;
   }
 
@@ -1771,7 +1769,7 @@ dd {
     display: flex;
     right: 0;
     height: 100%;
-    width: 110px;
+    width: 104px;
   }
 
   .hero__column-wrap picture,
@@ -1815,64 +1813,86 @@ dd {
   }
 
   .hero__plinth {
-    padding-block: 18px 20px;
+    padding-block: 14px 16px;
   }
 
   .plinth-grid {
-    gap: 14px;
+    gap: 10px;
   }
 
   .plinth-col {
-    gap: 8px;
+    gap: 6px;
   }
 
   .plinth-col + .plinth-col {
-    padding-top: 14px;
+    padding-top: 10px;
   }
 
   .plinth-col__title {
-    font-size: 1.2rem;
-    margin-bottom: 4px;
+    font-size: 1.12rem;
+    margin-bottom: 2px;
   }
 
   .plinth-col__body {
-    font-size: 0.875rem;
-    gap: 3px;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    gap: 2px;
   }
 
   .plinth-iban {
-    font-size: 0.98rem;
+    font-size: 0.94rem;
+  }
+
+  .plinth-note {
+    font-size: 0.78rem;
+    line-height: 1.35;
   }
 
   .plinth-hours {
-    font-size: 0.875rem;
-    gap: 4px 12px;
+    font-size: 0.84rem;
+    gap: 3px 12px;
   }
 
   .plinth-badge {
     font-size: 0.78rem;
-    padding: 6px 12px;
+    padding: 5px 10px;
+  }
+
+  .copy-btn {
+    padding: 6px 14px;
+    font-size: 0.8125rem;
   }
 
   .section {
-    padding-block: 26px;
+    padding: 20px 0;
   }
 
   .section__header {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
+  }
+
+  .section__title {
+    font-size: 1.4rem;
+  }
+
+  .section__subtitle {
+    display: none;
   }
 
   .topic-index {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
   }
 
   .topic-link {
-    padding: 12px 2px;
-    min-height: 50px;
+    padding: 10px 0;
+    min-height: 48px;
+    gap: 6px;
   }
 
   .topic-link__title {
-    font-size: 1.2rem;
+    font-size: 1.06rem;
+    line-height: 1.22;
   }
 
   .topic-link__desc {
@@ -1880,34 +1900,42 @@ dd {
   }
 
   .faq-item__summary {
-    font-size: 1.05rem;
-    padding: 12px 14px;
-    min-height: 48px;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    padding: 10px 0;
+    min-height: 44px;
   }
 
   .faq-item__body {
-    padding: 0 14px 12px;
+    padding: 0 0 12px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  .map-layout {
+    gap: 12px;
   }
 
   .mini-map-box {
-    height: 190px;
+    height: 170px;
   }
 
-  .sanctuary-card {
-    padding: 18px;
+  .map-info {
+    gap: 6px;
   }
 
-  .detail-grid {
-    grid-template-columns: minmax(105px, 122px) minmax(0, 1fr);
-    gap: 6px 10px;
+  .map-info__address {
+    font-size: 1.2rem;
   }
 
-  .detail-grid dt {
-    font-size: 0.8125rem;
+  .map-info__note {
+    font-size: 0.84rem;
   }
 
-  .detail-grid dd {
-    font-size: 0.875rem;
+  .map-info__meta {
+    font-size: 0.78rem;
   }
 
   .systems-grid {
@@ -1924,28 +1952,46 @@ dd {
   }
 
   .site-footer {
-    padding-block: 24px 18px;
-    font-size: 0.8125rem;
+    padding-block: 20px 16px;
+    font-size: 0.78rem;
   }
 
   .site-footer__inner {
     grid-template-columns: 1fr 1fr;
-    gap: 20px 16px;
+    gap: 16px 14px;
+    padding-bottom: 14px;
   }
 
   .site-footer__brand {
     grid-column: 1 / -1;
   }
-}
 
-@media (max-width: 360px) {
-  .detail-grid {
-    grid-template-columns: 1fr;
-    gap: 2px;
+  .site-footer__title {
+    font-size: 1.15rem;
+    margin-bottom: 4px;
   }
 
-  .detail-grid dd {
-    margin-bottom: 8px;
+  .site-footer__address {
+    line-height: 1.48;
+  }
+
+  .site-footer__ids {
+    margin-top: 6px;
+    font-size: 0.75rem;
+  }
+
+  .site-footer__heading {
+    font-size: 1.02rem;
+    margin-bottom: 6px;
+  }
+
+  .site-footer ul {
+    gap: 5px;
+  }
+
+  .site-footer__bottom {
+    padding-top: 12px;
+    font-size: 0.75rem;
   }
 }
 

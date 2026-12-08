@@ -194,9 +194,9 @@
   <!-- 1. Top Live Utility Bar -->
   <div class="utility-bar">
     <div class="container utility-bar__inner">
-      <div class="utility-bar__status">
-        <span class="status-dot" id="office-status-dot" aria-hidden="true"></span>
-        <span id="office-status-text">Pon. 8:30–17:00, Wt.–Pt. 8:30–15:15</span>
+      <div class="utility-bar__status" id="office-status" hidden>
+        <span class="status-dot status-dot--open" id="office-status-dot" aria-hidden="true"></span>
+        <span id="office-status-text"></span>
       </div>
       <div class="utility-bar__meta">
         <span>ul.&nbsp;Pułaskiego&nbsp;3/1, 87-200 Wąbrzeźno</span>
@@ -292,8 +292,10 @@
               <h2 class="plinth-col__title">Dane kontaktowe</h2>
               <div class="plinth-col__body">
                 <span class="plinth-col__strong">ul.&nbsp;Pułaskiego&nbsp;3/1, 87-200 Wąbrzeźno</span>
-                <span class="tabular">tel. <a href="tel:+48798604934">+48 798 604 934</a></span>
-                <span>e-mail: <a href="mailto:wabrzezno2@komornik.pl">wabrzezno2@komornik.pl</a></span>
+                <div class="plinth-inline-links">
+                  <span class="tabular">tel. <a href="tel:+48798604934">+48 798 604 934</a></span>
+                  <span>e-mail: <a href="mailto:wabrzezno2@komornik.pl">wabrzezno2@komornik.pl</a></span>
+                </div>
                 <span>ePUAP: <span translate="no">/KS_SR_Wabrzezno/domyslna</span></span>
               </div>
             </div>
@@ -364,7 +366,7 @@
       <div class="container">
         <div class="section__header">
           <div>
-            <h2 class="section__title" id="sprawy-heading">Sprawy prowadzone przez kancelarię</h2>
+            <h2 class="section__title" id="sprawy-heading">Sprawy i dokumenty</h2>
             <p class="section__subtitle">Wybierz temat, aby sprawdzić wymagane dokumenty, opłaty i&nbsp;wzory wniosków.</p>
           </div>
         </div>
@@ -398,7 +400,7 @@
     </section>
 
     <!-- 5. FAQ (mirrors FAQPage structured data) -->
-    <section class="section" id="faq" aria-labelledby="faq-heading">
+    <section class="section section--paper section--divided" id="faq" aria-labelledby="faq-heading">
       <div class="container">
         <div class="section__header">
           <div>
@@ -481,26 +483,17 @@
       </div>
     </section>
 
-    <!-- 6. Kontakt + expandable mini Google Map -->
-    <section class="section section--stone" id="kontakt" aria-labelledby="kontakt-heading">
+    <!-- 6. Dojazd i mapa (expandable mini Google Map) -->
+    <section class="section section--divided" id="kontakt" aria-labelledby="kontakt-heading">
       <div class="container">
         <div class="section__header">
           <div>
-            <h2 class="section__title" id="kontakt-heading">Kontakt i mapa dojazdu</h2>
-            <p class="section__subtitle">Kancelaria Komornicza nr&nbsp;II w&nbsp;Wąbrzeźnie, ul.&nbsp;Pułaskiego&nbsp;3/1.</p>
+            <h2 class="section__title" id="kontakt-heading">Dojazd i mapa</h2>
           </div>
         </div>
 
-        <div class="contact-grid">
-          <!-- Interactive Expandable Mini Google Map -->
-          <div class="sanctuary-card">
-            <div>
-              <h3>Lokalizacja i mini-mapa Google</h3>
-              <p style="font-size: 0.9125rem; color: var(--ink-secondary); margin-bottom: 14px;">
-                Centrum Wąbrzeźna (ul.&nbsp;Pułaskiego&nbsp;3/1), w&nbsp;sąsiedztwie Sądu Rejonowego przy ul.&nbsp;Wolności&nbsp;19. Kliknij „Powiększ mapę”, aby otworzyć ją na dużym widoku.
-              </p>
-
-              <div class="mini-map-box">
+        <div class="map-layout">
+          <div class="mini-map-box">
                 <svg class="mini-map-box__fallback" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                   <rect width="600" height="300" fill="#EAE6DC"/>
                   <path d="M440 0 C470 70, 515 110, 600 130 L600 0 Z" fill="#D5E3EB"/>
@@ -530,44 +523,16 @@
                   </button>
                 </div>
               </div>
-            </div>
 
+          <div class="map-info">
+            <h3 class="map-info__address">ul.&nbsp;Pułaskiego&nbsp;3/1, 87-200 Wąbrzeźno</h3>
+            <p class="map-info__note">Centrum Wąbrzeźna, w&nbsp;sąsiedztwie Sądu Rejonowego przy ul.&nbsp;Wolności&nbsp;19.</p>
+            <p class="map-info__meta tabular" translate="no">NIP: 8291658517 · REGON: 389986471 · ID EPU: 3142</p>
             <div class="map-actions">
-              <a class="btn btn--soft btn--compact" href="https://maps.app.goo.gl/hkFHHF2fexNBdUcbA" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn--primary btn--compact" href="https://maps.app.goo.gl/hkFHHF2fexNBdUcbA" target="_blank" rel="noopener noreferrer">
                 Wyznacz trasę w Google Maps
               </a>
               <span class="map-gps-note tabular">GPS: 53.280423, 18.946347</span>
-            </div>
-          </div>
-
-          <div class="sanctuary-card">
-            <div>
-              <h3>Dane kancelarii</h3>
-              <dl class="detail-grid">
-                <dt>Komornik Sądowy</dt>
-                <dd><strong>Karolina Pokora-Urbańska</strong></dd>
-
-                <dt>Kancelaria</dt>
-                <dd>Kancelaria Komornicza nr&nbsp;II w&nbsp;Wąbrzeźnie</dd>
-
-                <dt>Adres siedziby</dt>
-                <dd>ul.&nbsp;Pułaskiego&nbsp;3/1, 87-200 Wąbrzeźno</dd>
-
-                <dt>Telefon</dt>
-                <dd class="tabular"><a href="tel:+48798604934">+48 798 604 934</a></dd>
-
-                <dt>Adres e-mail</dt>
-                <dd><a href="mailto:wabrzezno2@komornik.pl">wabrzezno2@komornik.pl</a></dd>
-
-                <dt>NIP</dt>
-                <dd class="tabular" translate="no">8291658517</dd>
-
-                <dt>REGON</dt>
-                <dd class="tabular" translate="no">389986471</dd>
-
-                <dt>Przyjęcia stron</dt>
-                <dd>Komornik przyjmuje interesantów w&nbsp;każdy wtorek</dd>
-              </dl>
             </div>
           </div>
         </div>
@@ -623,23 +588,21 @@
         <div class="site-footer__brand">
           <p class="site-footer__title">Komornik Wąbrzeźno — Karolina Pokora-Urbańska</p>
           <address class="site-footer__address">
-            Komornik Sądowy przy Sądzie Rejonowym w&nbsp;Wąbrzeźnie<br>
-            Kancelaria Komornicza nr&nbsp;II w&nbsp;Wąbrzeźnie<br>
-            ul.&nbsp;Pułaskiego&nbsp;3/1, 87-200 Wąbrzeźno<br>
-            tel. <a class="tabular" href="tel:+48798604934">+48 798 604 934</a>, <a href="mailto:wabrzezno2@komornik.pl">wabrzezno2@komornik.pl</a>
+            Kancelaria Komornicza nr&nbsp;II przy Sądzie Rejonowym w&nbsp;Wąbrzeźnie<br>
+            ul.&nbsp;Pułaskiego&nbsp;3/1, 87-200 Wąbrzeźno · <a class="tabular" href="tel:+48798604934">+48 798 604 934</a> · <a href="mailto:wabrzezno2@komornik.pl">wabrzezno2@komornik.pl</a>
           </address>
-          <p class="site-footer__ids tabular" translate="no">NIP: 8291658517, REGON: 389986471, ID EPU: 3142</p>
+          <p class="site-footer__ids tabular" translate="no">NIP: 8291658517 · REGON: 389986471 · ID EPU: 3142</p>
         </div>
 
         <nav aria-labelledby="footer-nav-heading">
           <h2 class="site-footer__heading" id="footer-nav-heading">Na skróty</h2>
           <ul>
-            <li><a href="./dla-wierzyciela/">Informacje dla wierzyciela</a></li>
-            <li><a href="./alimenty/">Egzekucja alimentów</a></li>
-            <li><a href="./doreczenie-korespondencji/">Doręczenie korespondencji</a></li>
-            <li><a href="./wzory-pism/">Wzory pism do pobrania</a></li>
-            <li><a href="./licytacje/">Licytacje komornicze</a></li>
-            <li><a href="./kancelaria/">O kancelarii i właściwość</a></li>
+            <li><a href="./dla-wierzyciela/">Dla wierzyciela</a></li>
+            <li><a href="./alimenty/">Alimenty</a></li>
+            <li><a href="./doreczenie-korespondencji/">Doręczenia</a></li>
+            <li><a href="./wzory-pism/">Wzory pism</a></li>
+            <li><a href="./licytacje/">Licytacje</a></li>
+            <li><a href="./kancelaria/">Kancelaria</a></li>
             <li><a href="#faq">Pytania i odpowiedzi</a></li>
           </ul>
         </nav>
@@ -658,8 +621,7 @@
       </div>
 
       <div class="site-footer__bottom">
-        <span>Kancelaria Komornicza nr&nbsp;II przy Sądzie Rejonowym w&nbsp;Wąbrzeźnie</span>
-        <span>Właściwość: Wąbrzeźno, Radzyń Chełmiński, Dębowa Łąka, Książki, Płużnica, Ryńsk</span>
+        <span>Właściwość miejscowa: Wąbrzeźno, Radzyń Chełmiński, Dębowa Łąka, Książki, Płużnica, Ryńsk</span>
       </div>
     </div>
   </footer>
