@@ -31,7 +31,7 @@
   --hairline: rgba(9, 26, 46, 0.10);
   --hairline-dark: rgba(255, 255, 255, 0.14);
   --container-max: 1180px;
-  --header-height: 78px;
+  --header-height: 76px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -272,7 +272,7 @@ dd {
 .header-plinth,
 .page-hero__plinth,
 .section-plinth {
-  height: 4px;
+  height: 2px;
   background-color: var(--surface-navy);
 }
 
@@ -475,6 +475,17 @@ dd {
 .btn--ghost-dark:hover {
   background-color: rgba(255, 255, 255, 0.22);
   color: var(--ink-on-navy);
+}
+
+.btn--surface {
+  background-color: rgba(255, 255, 255, 0.96);
+  color: var(--ink-primary);
+  border: 1px solid rgba(9, 26, 46, 0.14);
+}
+
+.btn--surface:hover {
+  background-color: var(--surface-page);
+  color: var(--ink-primary);
 }
 
 .btn--compact {
@@ -1625,21 +1636,41 @@ dd {
 
 @media (max-width: 640px) {
   :root {
-    --header-height: 62px;
+    --header-height: 60px;
   }
 
   .utility-bar {
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     padding-block: 6px;
   }
 
   .utility-bar__inner {
-    gap: 4px 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
     min-height: 0;
   }
 
+  .utility-bar__status {
+    font-size: 0.76rem;
+    gap: 8px;
+  }
+
+  .utility-bar__addr {
+    display: none;
+  }
+
   .utility-bar__meta {
-    gap: 4px 14px;
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .utility-bar__link {
+    padding-block: 3px;
+    gap: 5px;
+    white-space: nowrap;
   }
 
   .site-header__inner {

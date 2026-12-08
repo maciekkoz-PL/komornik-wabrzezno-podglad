@@ -77,7 +77,7 @@ Ponadto wierzyciel ma prawo wyboru komornika na obszarze właściwości Sądu Ap
 ## Przydatne linki
 
 - [Strona główna kancelarii](https://wabrzezno-komornik.pl/)
-- [Dojazd i mapa Google](https://maps.app.goo.gl/hkFHHF2fexNBdUcbA)
+- [Dojazd i mapa Google](https://www.google.com/maps/dir/?api=1&destination=Kazimierza+Pu%C5%82askiego+3,+87-200+W%C4%85brze%C5%BAno)
 - [Sąd Rejonowy w Wąbrzeźnie](https://wabrzezno.sr.gov.pl)
 - [Portal Obwieszczeń i Licytacji Komorniczych](https://licytacje.komornik.pl)
 - [Krajowa Rada Komornicza](https://www.komornik.pl)
