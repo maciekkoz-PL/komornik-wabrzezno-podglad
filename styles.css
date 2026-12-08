@@ -1106,6 +1106,12 @@ dd {
   margin-bottom: 8px;
 }
 
+.inset-ledger__lead {
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+  margin-bottom: 10px;
+}
+
 .inset-list {
   list-style: none;
   margin: 0;
