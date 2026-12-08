@@ -31,7 +31,7 @@
   --hairline: rgba(9, 26, 46, 0.10);
   --hairline-dark: rgba(255, 255, 255, 0.14);
   --container-max: 1180px;
-  --header-height: 83px;
+  --header-height: 78px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -272,7 +272,7 @@ dd {
 .header-plinth,
 .page-hero__plinth,
 .section-plinth {
-  height: 9px;
+  height: 4px;
   background-color: var(--surface-navy);
 }
 
@@ -920,9 +920,9 @@ dd {
   gap: 6px;
 }
 
-.breadcrumb li + li::before {
+.breadcrumb li:not(:last-child)::after {
   content: "/";
-  margin-right: 6px;
+  margin-left: 6px;
   color: rgba(9, 26, 46, 0.35);
 }
 
@@ -1239,6 +1239,11 @@ dd {
   font-weight: 600;
   line-height: 1.38;
   color: var(--ink-primary);
+  transition: color 180ms ease;
+}
+
+.faq-item__summary:hover {
+  color: var(--brass-on-light);
 }
 
 .faq-item__summary::-webkit-details-marker {
@@ -1588,7 +1593,24 @@ dd {
     gap: 10px;
   }
 
-  .plinth-grid,
+  .plinth-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .plinth-col:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px 28px;
+  }
+
+  .plinth-col:last-child > div:first-child {
+    flex: 1 1 240px;
+    max-width: 340px;
+  }
+
   .panel-split,
   .doc-list,
   .auction-band,
@@ -1603,7 +1625,7 @@ dd {
 
 @media (max-width: 640px) {
   :root {
-    --header-height: 67px;
+    --header-height: 62px;
   }
 
   .utility-bar {
@@ -1649,12 +1671,12 @@ dd {
   }
 
   .hero__copy {
-    max-width: calc(100% - 114px);
+    max-width: calc(100% - 96px);
   }
 
   .hero__title {
-    font-size: 1.52rem;
-    line-height: 1.12;
+    font-size: clamp(1.3rem, 5.4vw, 1.44rem);
+    line-height: 1.14;
     text-transform: none;
     letter-spacing: 0;
     margin-bottom: 6px;
@@ -1685,13 +1707,26 @@ dd {
     object-position: bottom center;
   }
 
+  .breadcrumb {
+    font-size: 0.72rem;
+    margin-bottom: 6px;
+  }
+
+  .breadcrumb ol {
+    gap: 4px;
+  }
+
+  .breadcrumb li:not(:last-child)::after {
+    margin-left: 4px;
+  }
+
   .page-hero__inner {
     padding-block: 18px 20px;
     min-height: 0;
   }
 
   .page-hero__inner > * {
-    max-width: calc(100% - 120px);
+    max-width: calc(100% - 102px);
   }
 
   .page-hero__title {
@@ -1722,12 +1757,25 @@ dd {
   }
 
   .plinth-grid {
+    grid-template-columns: 1fr;
     gap: 10px;
   }
 
   .plinth-col {
     padding: 14px 16px;
     gap: 7px;
+  }
+
+  .plinth-col:last-child {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+  }
+
+  .plinth-col:last-child > div:first-child {
+    flex: none;
+    max-width: none;
   }
 
   .plinth-col__title {
@@ -1820,6 +1868,15 @@ dd {
     height: 185px;
   }
 
+  .map-modal__header {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .map-modal__title {
+    font-size: 1.2rem;
+  }
+
   .systems-grid {
     grid-template-columns: 1fr;
   }
@@ -1855,5 +1912,72 @@ dd {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* Clean print layout for banking details, address, and case instructions */
+@media print {
+  .nav-desktop,
+  .nav-toggle,
+  .nav-mobile,
+  .copy-btn,
+  .mini-map-box,
+  .help-band,
+  .toast,
+  .skip-link,
+  .hero__column-wrap,
+  .page-hero__column,
+  .map-modal {
+    display: none !important;
+  }
+
+  body,
+  .utility-bar,
+  .hero__upper,
+  .hero__plinth,
+  .plinth-col,
+  .site-footer,
+  .auction-band,
+  .auction-steps {
+    background: #ffffff !important;
+    color: #091a2e !important;
+    box-shadow: none !important;
+  }
+
+  .site-header {
+    position: static;
+    background: #ffffff !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .plinth-col,
+  .auction-band {
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  .utility-bar__meta,
+  .utility-bar__link,
+  .plinth-col__title,
+  .plinth-col__body,
+  .plinth-col__body a,
+  .plinth-iban,
+  .plinth-note,
+  .plinth-hours dt,
+  .plinth-hours dd,
+  .plinth-badge,
+  .site-footer__sig,
+  .site-footer a,
+  .auction-band h2,
+  .auction-band p,
+  .auction-steps__title,
+  .auction-steps li,
+  .auction-steps strong {
+    color: #091a2e !important;
+  }
+
+  .hero__copy,
+  .page-hero__inner > * {
+    max-width: 100% !important;
   }
 }

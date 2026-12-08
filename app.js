@@ -194,6 +194,12 @@
       link.addEventListener('click', () => setOpen(false));
     });
 
+    document.addEventListener('click', (e) => {
+      if (toggle.getAttribute('aria-expanded') === 'true' && !e.target.closest('.site-header')) {
+        setOpen(false);
+      }
+    });
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
         setOpen(false);
@@ -204,6 +210,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     updateOfficeStatus();
+    setInterval(updateOfficeStatus, 60000);
     initCopyButtons();
     initMapModal();
     initMobileNav();
