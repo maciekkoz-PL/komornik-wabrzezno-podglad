@@ -31,7 +31,7 @@
   --hairline: rgba(9, 26, 46, 0.10);
   --hairline-dark: rgba(255, 255, 255, 0.14);
   --container-max: 1180px;
-  --header-height: 88px;
+  --header-height: 83px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -269,8 +269,10 @@ dd {
   padding-block: 8px;
 }
 
-.header-plinth {
-  height: 14px;
+.header-plinth,
+.page-hero__plinth,
+.section-plinth {
+  height: 9px;
   background-color: var(--surface-navy);
 }
 
@@ -752,10 +754,6 @@ dd {
   background-color: var(--surface-stone);
 }
 
-.section--divided {
-  border-top: 1px solid var(--hairline);
-}
-
 .section__header {
   display: flex;
   flex-wrap: wrap;
@@ -904,11 +902,6 @@ dd {
   max-width: none;
   object-fit: contain;
   object-position: bottom right;
-}
-
-.page-hero__plinth {
-  height: 14px;
-  background-color: var(--surface-navy);
 }
 
 .breadcrumb {
@@ -1513,39 +1506,8 @@ dd {
 .site-footer {
   background-color: var(--surface-navy);
   color: var(--ink-on-navy-muted);
-  padding: 20px 0;
+  padding: 18px 0;
   font-size: 0.84375rem;
-}
-
-.site-footer__compact {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.site-footer__links-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 16px;
-}
-
-.site-footer__label {
-  font-family: var(--font-heading);
-  font-size: 1.04rem;
-  font-weight: 600;
-  color: var(--brass-on-dark);
-  white-space: nowrap;
-}
-
-.site-footer__links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 18px;
 }
 
 .site-footer__sig {
@@ -1641,7 +1603,7 @@ dd {
 
 @media (max-width: 640px) {
   :root {
-    --header-height: 72px;
+    --header-height: 67px;
   }
 
   .utility-bar {
@@ -1872,25 +1834,8 @@ dd {
   }
 
   .site-footer {
-    padding: 16px 0;
+    padding: 14px 0;
     font-size: 0.78rem;
-  }
-
-  .site-footer__compact {
-    gap: 10px;
-  }
-
-  .site-footer__links-group {
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .site-footer__label {
-    font-size: 0.96rem;
-  }
-
-  .site-footer__links {
-    gap: 5px 14px;
   }
 
   .site-footer__sig {
