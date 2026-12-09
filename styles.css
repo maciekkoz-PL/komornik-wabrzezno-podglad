@@ -1523,6 +1523,10 @@ sup {
   line-height: 1.55;
 }
 
+.faq-more-wrap {
+  display: none;
+}
+
 /* ==========================================================================
    6. Compact Wzory Pism + Licytacje Komornicze
    ========================================================================== */
@@ -2241,6 +2245,28 @@ html:has(dialog[open]) {
     line-height: 1.5;
   }
 
+  .faq-grid--collapsible:not([data-expanded="true"]) .faq-item:nth-child(n + 4) {
+    display: none;
+  }
+
+  .faq-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .faq-more-btn {
+    width: 100%;
+  }
+
+  .faq-more-btn svg {
+    transition: transform 200ms var(--ease-out-expo);
+  }
+
+  .faq-more-btn[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
   .mini-map-box {
     height: 185px;
   }
@@ -2339,6 +2365,7 @@ html:has(dialog[open]) {
   .doc-actions,
   .topic-link__arrow,
   .faq-item__chevron,
+  .faq-more-wrap,
   .help-band,
   .toast,
   .skip-link,
@@ -2346,6 +2373,10 @@ html:has(dialog[open]) {
   .page-hero__column,
   .map-modal {
     display: none !important;
+  }
+
+  .faq-grid--collapsible .faq-item {
+    display: block !important;
   }
 
   body,

@@ -339,6 +339,28 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     6. Mobile Collapsible Homepage FAQ Toggle ("Pokaż więcej pytań")
+     ------------------------------------------------------------------------ */
+  function initFaqToggle() {
+    const btn = document.getElementById('faq-toggle-btn');
+    const grid = document.getElementById('home-faq-grid');
+    if (!btn || !grid) return;
+
+    const labelNode = btn.querySelector('.faq-more-btn__label');
+    const hiddenCount = Math.max(0, grid.querySelectorAll('.faq-item').length - 3);
+    const collapsedLabel = hiddenCount > 0 ? `Pokaż więcej pytań (${hiddenCount})` : 'Pokaż więcej pytań';
+
+    btn.addEventListener('click', () => {
+      const next = grid.getAttribute('data-expanded') !== 'true';
+      grid.setAttribute('data-expanded', String(next));
+      btn.setAttribute('aria-expanded', String(next));
+      if (labelNode) {
+        labelNode.textContent = next ? 'Pokaż mniej pytań' : collapsedLabel;
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     updateOfficeStatus();
     setInterval(updateOfficeStatus, 60000);
@@ -350,5 +372,6 @@
     initMapModal();
     initMobileNav();
     initTouchPressFeedback();
+    initFaqToggle();
   });
 })();
