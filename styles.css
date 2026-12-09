@@ -1558,6 +1558,20 @@ dd {
   color: var(--ink-secondary);
 }
 
+.doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.doc-actions .btn--compact {
+  padding: 9px 12px;
+  min-height: 44px;
+  font-size: 0.875rem;
+}
+
 .related-links {
   margin-top: 16px;
   font-size: 0.9rem;

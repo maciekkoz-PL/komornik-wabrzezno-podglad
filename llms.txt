@@ -64,11 +64,11 @@ Ponadto wierzyciel ma prawo wyboru komornika na obszarze właściwości Sądu Ap
 - Elektroniczne Postępowanie Upominawcze e-Sąd (EPU, ID: 3142)
 - Elektroniczna Platforma Usług Administracji Publicznej ePUAP (/KS_SR_Wabrzezno/domyslna)
 
-## Wzory pism do pobrania (.odt)
+## Wzory pism do pobrania (PDF, DOCX, ODT)
 
-- [Wniosek o wszczęcie egzekucji](https://wabrzezno-komornik.pl/dokumenty/wniosek-o-wszczecie-egzekucji.odt)
-- [Wniosek o wszczęcie egzekucji — alimenty](https://wabrzezno-komornik.pl/dokumenty/wniosek-o-wszczecie-egzekucji-alimenty.odt)
-- [Wniosek o dokonanie doręczenia korespondencji](https://wabrzezno-komornik.pl/dokumenty/wniosek-o-dokonanie-doreczenia.odt)
+- **Wniosek o wszczęcie egzekucji:** [PDF](https://wabrzezno-komornik.pl/dokumenty/wniosek-o-wszczecie-egzekucji.pdf) · [DOCX](https://wabrzezno-komornik.pl/dokumenty/wniosek-o-wszczecie-egzekucji.docx) · [ODT](https://wabrzezno-komornik.pl/dokumenty/wniosek-o-wszczecie-egzekucji.odt)
+- **Wniosek o wszczęcie egzekucji — alimenty:** [PDF](https://wabrzezno-komornik.pl/dokumenty/wniosek-o-wszczecie-egzekucji-alimenty.pdf) · [DOCX](https://wabrzezno-komornik.pl/dokumenty/wniosek-o-wszczecie-egzekucji-alimenty.docx) · [ODT](https://wabrzezno-komornik.pl/dokumenty/wniosek-o-wszczecie-egzekucji-alimenty.odt)
+- **Wniosek o dokonanie doręczenia korespondencji:** [PDF](https://wabrzezno-komornik.pl/dokumenty/wniosek-o-dokonanie-doreczenia.pdf) · [DOCX](https://wabrzezno-komornik.pl/dokumenty/wniosek-o-dokonanie-doreczenia.docx) · [ODT](https://wabrzezno-komornik.pl/dokumenty/wniosek-o-dokonanie-doreczenia.odt)
 
 ## Podstrony serwisu
 
@@ -76,7 +76,7 @@ Ponadto wierzyciel ma prawo wyboru komornika na obszarze właściwości Sądu Ap
 - [Dla dłużnika — spłata i zajęcie konta](https://wabrzezno-komornik.pl/dla-dluznika/): Rachunek do wpłat, tytuł przelewu, kwota wolna od zajęcia, wykaz majątku i kontakt z kancelarią.
 - [Egzekucja alimentów](https://wabrzezno-komornik.pl/alimenty/): Wszczęcie egzekucji świadczeń alimentacyjnych bez opłat dla wierzyciela oraz zaświadczenie do Funduszu Alimentacyjnego (MOPS/GOPS).
 - [Doręczenie korespondencji sądowej](https://wabrzezno-komornik.pl/doreczenie-korespondencji/): Osobiste doręczanie pism na podstawie art. 139¹ § 1 k.p.c. (60 zł) oraz ustalenie adresu zamieszkania (40 zł).
-- [Wzory pism do pobrania](https://wabrzezno-komornik.pl/wzory-pism/): Oficjalne formularze wniosków egzekucyjnych i wniosku o doręczenie w formacie ODT.
+- [Wzory pism do pobrania](https://wabrzezno-komornik.pl/wzory-pism/): Oficjalne formularze wniosków egzekucyjnych i wniosku o doręczenie w formatach PDF, DOCX i ODT.
 - [Licytacje komornicze Wąbrzeźno](https://wabrzezno-komornik.pl/licytacje/): Obwieszczenia o licytacjach nieruchomości i ruchomości, zasady wpłaty rękojmi i udział w e-licytacji.
 - [O kancelarii, właściwość i RODO](https://wabrzezno-komornik.pl/kancelaria/): Obszar właściwości Sądu Rejonowego w Wąbrzeźnie, obsługiwane systemy teleinformatyczne, RODO oraz przydatne linki instytucji.
 
