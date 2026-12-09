@@ -223,7 +223,7 @@
   function initTouchPressFeedback() {
     document.addEventListener('touchstart', () => {}, { passive: true });
 
-    const selector = '.btn, .copy-btn, .topic-link, .nav-cta, .nav-toggle, .nav-mobile a';
+    const selector = '.btn, .copy-btn, .topic-link, .faq-item__summary, .nav-cta, .nav-toggle, .nav-mobile a';
     let activeEl = null;
     let activePointerId = null;
     let releaseTimer = null;

@@ -1247,6 +1247,7 @@ dd {
   color: var(--ink-secondary);
   font-size: 0.95rem;
   line-height: 1.56;
+  max-width: 56ch;
 }
 
 .prose p + p {
@@ -1263,6 +1264,7 @@ dd {
   color: var(--ink-secondary);
   font-size: 0.9375rem;
   line-height: 1.52;
+  max-width: 56ch;
 }
 
 .prose li + li {
@@ -1451,7 +1453,9 @@ dd {
   transition: color 180ms ease;
 }
 
-.faq-item__summary:hover {
+.faq-item__summary:hover,
+.faq-item__summary:active,
+.faq-item__summary.is-pressed {
   color: var(--brass-on-light);
 }
 
@@ -1480,7 +1484,7 @@ dd {
 
 .faq-item__body {
   padding: 0 0 14px;
-  max-width: 78ch;
+  max-width: 62ch;
   font-size: 0.9rem;
   color: var(--ink-secondary);
   line-height: 1.55;
