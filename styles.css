@@ -1,12 +1,49 @@
 /* ==========================================================================
    Komornik Sądowy przy Sądzie Rejonowym w Wąbrzeźnie — Karolina Pokora-Urbańska
    Direction: Opt14 Ivory Navy Plinth + Multi-Page Editorial Mobile-First Architecture
-   Consumes design-system/komornik-wabrzezno/tokens.css
+   Design Tokens inlined cleanly (single non-chained stylesheet request)
    ========================================================================== */
 
-@import url('./design-system/komornik-wabrzezno/tokens.css');
-
 :root {
+  --color-primary: #091A2E;
+  --color-on-primary: #F6F5F0;
+  --color-secondary: #152C4A;
+  --color-on-secondary: #FFFFFF;
+  --color-accent: #7C5B20;
+  --color-accent-luminous: #C8A45D;
+  --color-on-accent: #FFFFFF;
+  --color-background: #F6F5F0;
+  --color-foreground: #091A2E;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #091A2E;
+  --color-muted: #ECE9E0;
+  --color-muted-foreground: #465365;
+  --color-border: rgba(9, 26, 46, 0.10);
+  --color-destructive: #DC2626;
+  --color-on-destructive: #FFFFFF;
+  --color-ring: #152C4A;
+
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  --radius-btn: 8px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-ambient: 0 14px 36px -12px rgba(9, 26, 46, 0.08), 0 3px 10px -2px rgba(9, 26, 46, 0.04);
+  --shadow-dock: 0 20px 48px -14px rgba(9, 26, 46, 0.12), 0 6px 16px -4px rgba(9, 26, 46, 0.06);
+  --shadow-hover: 0 20px 44px -12px rgba(9, 26, 46, 0.13), 0 4px 14px -3px rgba(9, 26, 46, 0.06);
+
   --surface-page: var(--color-background);
   --surface-paper: var(--color-card);
   --surface-stone: var(--color-muted);
@@ -142,6 +179,10 @@ a:hover {
   top: 16px;
 }
 
+.skip-link:hover {
+  color: var(--brass-on-dark);
+}
+
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -195,7 +236,7 @@ dd {
   background-color: var(--surface-navy-deep);
   color: var(--ink-on-navy);
   font-size: 0.875rem;
-  padding-block: 9px;
+  padding: 9px 0;
 }
 
 .utility-bar__inner {
@@ -914,6 +955,10 @@ dd {
   display: flex;
 }
 
+.topic-index__wide {
+  grid-column: 1 / -1;
+}
+
 .topic-link {
   display: flex;
   align-items: center;
@@ -1507,6 +1552,62 @@ dd {
   margin-top: 3px;
 }
 
+.doc-row__guide {
+  font-size: 0.84rem;
+  margin-top: 8px;
+  color: var(--ink-secondary);
+}
+
+.related-links {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.page-faq {
+  margin-top: 24px;
+}
+
+.doc-steps {
+  margin-top: 22px;
+  background-color: var(--surface-paper);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-ambient);
+}
+
+.doc-steps h2 {
+  font-size: 1.35rem;
+  margin-bottom: 8px;
+}
+
+.doc-steps ol {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.doc-steps li + li {
+  margin-top: 6px;
+}
+
+.ledger-iban {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 4px 0 8px;
+  word-break: break-word;
+}
+
+.ledger-actions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 /* Compact Midnight Navy Auction Band */
 .auction-band {
   margin-top: 20px;
@@ -1725,9 +1826,20 @@ dd {
 }
 
 /* ==========================================================================
-   9. Responsive Breakpoints (1080px, 1060px, 640px)
+   9. Responsive Breakpoints (1280px, 1180px, 1060px, 640px)
    ========================================================================== */
-@media (max-width: 1080px) {
+@media (max-width: 1280px) {
+  .nav-desktop a {
+    padding: 9px 7px;
+    font-size: 0.84rem;
+  }
+
+  .nav-desktop a.nav-cta {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 1180px) {
   .nav-desktop {
     display: none;
   }
@@ -1873,7 +1985,10 @@ dd {
   }
 
   .hero__lead {
-    display: none;
+    font-size: 0.8125rem;
+    line-height: 1.44;
+    margin-top: 6px;
+    margin-bottom: 0;
   }
 
   .hero__column-wrap {
