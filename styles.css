@@ -200,6 +200,10 @@ a:hover {
   white-space: nowrap;
 }
 
+a[href^="tel:"] {
+  white-space: nowrap;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -465,6 +469,9 @@ sup {
   background-color: var(--surface-paper);
   padding: 10px 0 18px;
   box-shadow: var(--shadow-ambient);
+  max-height: calc(100dvh - var(--header-height) - 74px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
 }
 
@@ -502,6 +509,19 @@ sup {
   transform: scale(0.985);
 }
 
+.nav-mobile a.nav-mobile__cta {
+  margin-top: 6px;
+  background-color: var(--surface-navy);
+  color: var(--ink-on-navy);
+  justify-content: center;
+}
+
+.nav-mobile a.nav-mobile__cta:active,
+.nav-mobile a.nav-mobile__cta.is-pressed {
+  background-color: var(--brass-on-light);
+  color: var(--color-on-accent);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .nav-desktop a.nav-cta:hover {
     background-color: var(--brass-on-light);
@@ -516,6 +536,11 @@ sup {
   .nav-mobile a:hover {
     background-color: var(--surface-navy);
     color: var(--ink-on-navy);
+  }
+
+  .nav-mobile a.nav-mobile__cta:hover {
+    background-color: var(--brass-on-light);
+    color: var(--color-on-accent);
   }
 }
 
@@ -1359,6 +1384,12 @@ sup {
   color: var(--ink-primary);
 }
 
+.inset-ledger__divider {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+}
+
 .tag-cloud {
   display: flex;
   flex-wrap: wrap;
@@ -1872,6 +1903,12 @@ html:has(dialog[open]) {
   }
 }
 
+@media (min-width: 1181px) {
+  .nav-mobile {
+    display: none !important;
+  }
+}
+
 @media (max-width: 1060px) {
   .hero__copy {
     max-width: calc(100% - 200px);
@@ -2257,6 +2294,23 @@ html:has(dialog[open]) {
   }
 }
 
+@media (max-width: 374px) {
+  .doc-row,
+  .doc-cta {
+    padding: 14px;
+  }
+
+  .doc-actions {
+    gap: 5px;
+  }
+
+  .doc-actions .btn--compact {
+    padding: 8px 8px;
+    font-size: 0.775rem;
+    gap: 4px;
+  }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -2273,11 +2327,18 @@ html:has(dialog[open]) {
 
 /* Clean print layout for banking details, address, and case instructions */
 @media print {
+  .utility-bar__status,
   .nav-desktop,
   .nav-toggle,
   .nav-mobile,
   .copy-btn,
   .mini-map-box,
+  #mapa,
+  .section-plinth:has(+ #mapa),
+  .btn--maps,
+  .doc-actions,
+  .topic-link__arrow,
+  .faq-item__chevron,
   .help-band,
   .toast,
   .skip-link,
@@ -2290,8 +2351,17 @@ html:has(dialog[open]) {
   body,
   .utility-bar,
   .hero__upper,
+  .page-hero__upper,
   .hero__plinth,
   .plinth-col,
+  .section,
+  .inset-ledger,
+  .inset-list__item,
+  .doc-row,
+  .doc-steps,
+  .soft-callout,
+  .doc-cta,
+  .topic-link,
   .site-footer,
   .auction-band,
   .auction-steps {
@@ -2308,8 +2378,25 @@ html:has(dialog[open]) {
   }
 
   .plinth-col,
-  .auction-band {
+  .auction-band,
+  .inset-ledger,
+  .doc-row,
+  .doc-steps,
+  .soft-callout,
+  .doc-cta,
+  .topic-link {
     border: 1px solid #cbd5e1 !important;
+  }
+
+  .plinth-col,
+  .inset-ledger,
+  .doc-row,
+  .doc-steps,
+  .soft-callout,
+  .faq-item,
+  .auction-band {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   .utility-bar__meta,
@@ -2317,6 +2404,7 @@ html:has(dialog[open]) {
   .plinth-col__title,
   .plinth-col__body,
   .plinth-col__body a,
+  .plinth-col__strong,
   .plinth-iban,
   .plinth-note,
   .plinth-hours dt,

@@ -36,7 +36,7 @@ Ostatnia aktualizacja: 2026-12-09
 ## Obszar właściwości miejscowej (Komornik Wąbrzeźno)
 
 Komornik Sądowy Karolina Pokora-Urbańska jest właściwa do prowadzenia postępowań na obszarze właściwości Sądu Rejonowego w Wąbrzeźnie, obejmującym powiat wąbrzeski i sąsiednie gminy:
-- Miasto i Gmina Wąbrzeźno
+- Miasto Wąbrzeźno (gmina miejska)
 - Miasto i Gmina Radzyń Chełmiński
 - Gmina Dębowa Łąka
 - Gmina Książki
@@ -90,5 +90,5 @@ Ponadto wierzyciel ma prawo wyboru komornika na obszarze właściwości Sądu Ap
 - [Krajowa Rada Komornicza](https://www.komornik.pl)
 - [Izba Komornicza w Gdańsku](https://izba.gdanska.komornik.pl)
 - [Profil w wykazie komorników ListaPrzetargow.pl](https://listaprzetargow.pl/komornik/8048)
-- [Twoje Alimenty](https://twojealimenty.pl)
+- [Fundusz Alimentacyjny (gov.pl)](https://www.gov.pl/web/rodzina/fundusz-alimentacyjny)
 - [MOPS w Wąbrzeźnie](https://mops.rbip.mojregion.info)

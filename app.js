@@ -266,6 +266,16 @@
         toggle.focus();
       }
     });
+
+    const desktopMq = window.matchMedia('(min-width: 1181px)');
+    const handleMqChange = (e) => {
+      if (e.matches && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+      }
+    };
+    if (typeof desktopMq.addEventListener === 'function') {
+      desktopMq.addEventListener('change', handleMqChange);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -332,6 +342,10 @@
   document.addEventListener('DOMContentLoaded', () => {
     updateOfficeStatus();
     setInterval(updateOfficeStatus, 60000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) updateOfficeStatus();
+    });
+    window.addEventListener('pageshow', updateOfficeStatus);
     initCopyButtons();
     initMapModal();
     initMobileNav();

@@ -36,7 +36,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=22">
+  <link rel="preload" as="image" href="./assets/hero-opt14-column.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="./styles.css?v=23">
 
   <!-- Structured Data (Schema.org for Google & AI Search / GEO) -->
   <script type="application/ld+json">
@@ -131,7 +132,7 @@
       "areaServed": [
         {
           "@type": "AdministrativeArea",
-          "name": "Miasto i Gmina Wąbrzeźno"
+          "name": "Miasto Wąbrzeźno"
         },
         {
           "@type": "AdministrativeArea",
@@ -206,7 +207,7 @@
           "name": "Jaki obszar obejmuje właściwość Komornika w Wąbrzeźnie?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Kancelaria Komornicza nr II prowadzi postępowania na obszarze Sądu Rejonowego w Wąbrzeźnie: Miasto i Gmina Wąbrzeźno, Miasto i Gmina Radzyń Chełmiński oraz gminy Dębowa Łąka, Książki, Płużnica i Ryńsk. Z prawa wyboru komornika można skorzystać na całym obszarze Sądu Apelacyjnego w Gdańsku (art. 10 ust. 3 u.k.s.)."
+            "text": "Kancelaria Komornicza nr II prowadzi postępowania na obszarze Sądu Rejonowego w Wąbrzeźnie: Miasto Wąbrzeźno, Miasto i Gmina Radzyń Chełmiński oraz gminy Dębowa Łąka, Książki, Płużnica i Ryńsk. Z prawa wyboru komornika można skorzystać na całym obszarze Sądu Apelacyjnego w Gdańsku (art. 10 ust. 3 u.k.s.)."
           }
         },
         {
@@ -325,7 +326,7 @@
         <a href="./licytacje/">Licytacje komornicze</a>
         <a href="./kancelaria/">O kancelarii, właściwość i RODO</a>
         <a href="#faq">Pytania i odpowiedzi</a>
-        <a href="#kontakt">Kontakt i dane kancelarii</a>
+        <a class="nav-mobile__cta" href="#kontakt">Kontakt i dane kancelarii</a>
       </div>
     </nav>
   </header>
@@ -343,7 +344,7 @@
             </h1>
             <p class="hero__office-sub">Kancelaria Komornicza nr&nbsp;II przy Sądzie Rejonowym w&nbsp;Wąbrzeźnie</p>
             <p class="hero__lead">
-              Prowadzenie postępowań egzekucyjnych i zabezpieczających, egzekucja świadczeń alimentacyjnych oraz osobiste doręczanie korespondencji sądowej na terenie Wąbrzeźna i&nbsp;okolicznych gmin.
+              Prowadzenie postępowań egzekucyjnych i&nbsp;zabezpieczających, egzekucja świadczeń alimentacyjnych oraz osobiste doręczanie korespondencji sądowej na terenie Wąbrzeźna i&nbsp;okolicznych gmin.
             </p>
           </div>
         </div>
@@ -365,10 +366,10 @@
             <div>
               <h2 class="plinth-col__title">Dane kontaktowe</h2>
               <div class="plinth-col__body">
-                <span class="plinth-col__strong">ul.&nbsp;Pułaskiego&nbsp;3/1, 87-200 Wąbrzeźno</span>
+                <span class="plinth-col__strong">ul.&nbsp;Pułaskiego&nbsp;3/1, <span class="nowrap">87-200</span> Wąbrzeźno</span>
                 <div class="plinth-inline-links">
                   <span class="tabular">tel. <a href="tel:+48798604934">+48 798 604 934</a></span>
-                  <span>e-mail: <a href="mailto:wabrzezno2@komornik.pl">wabrzezno2@komornik.pl</a></span>
+                  <span><span class="nowrap">e-mail</span>: <a href="mailto:wabrzezno2@komornik.pl">wabrzezno2@komornik.pl</a></span>
                 </div>
                 <span class="plinth-note tabular" translate="no">NIP: 8291658517 · REGON: 389986471</span>
                 <span>ePUAP: <span translate="no">/KS_SR_Wabrzezno/domyslna</span></span>
@@ -398,7 +399,7 @@
                 <div class="plinth-iban-row">
                   <span class="plinth-iban tabular" translate="no">22 2490 0005 0000 4600 4050 1895</span>
                 </div>
-                <span class="plinth-note">W tytule wpłaty podaj imię i nazwisko dłużnika oraz sygnaturę akt sprawy.</span>
+                <span class="plinth-note">W&nbsp;tytule wpłaty podaj imię i&nbsp;nazwisko dłużnika oraz sygnaturę akt sprawy.</span>
               </div>
             </div>
             <div class="plinth-footer">
@@ -441,17 +442,17 @@
       <div class="container">
         <div class="section__header">
           <div>
-            <h2 class="section__title" id="sprawy-heading">Sprawy i dokumenty</h2>
+            <h2 class="section__title" id="sprawy-heading">Sprawy i&nbsp;dokumenty</h2>
             <p class="section__subtitle">Wybierz temat, aby sprawdzić wymagane dokumenty, opłaty i&nbsp;wzory wniosków.</p>
           </div>
         </div>
         <ul class="topic-index">
           <li><a class="topic-link" href="./dla-wierzyciela/">
-              <span class="topic-link__text"><span class="topic-link__title">Dla wierzyciela</span><span class="topic-link__desc">Wniosek egzekucyjny, wybór komornika i koszty postępowania</span></span>
+              <span class="topic-link__text"><span class="topic-link__title">Dla wierzyciela</span><span class="topic-link__desc">Wniosek egzekucyjny, wybór komornika i&nbsp;koszty postępowania</span></span>
               <svg class="topic-link__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </a></li>
           <li><a class="topic-link" href="./dla-dluznika/">
-              <span class="topic-link__text"><span class="topic-link__title">Dla dłużnika</span><span class="topic-link__desc">Numer konta do wpłat, kwota wolna od zajęcia i wykaz majątku</span></span>
+              <span class="topic-link__text"><span class="topic-link__title">Dla dłużnika</span><span class="topic-link__desc">Numer konta do wpłat, kwota wolna od zajęcia i&nbsp;wykaz majątku</span></span>
               <svg class="topic-link__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </a></li>
           <li><a class="topic-link" href="./alimenty/">
@@ -459,7 +460,7 @@
               <svg class="topic-link__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </a></li>
           <li><a class="topic-link" href="./doreczenie-korespondencji/">
-              <span class="topic-link__text"><span class="topic-link__title">Doręczenie korespondencji</span><span class="topic-link__desc">Osobiste doręczenie pism sądowych (60&nbsp;zł) i ustalenie adresu (40&nbsp;zł)</span></span>
+              <span class="topic-link__text"><span class="topic-link__title">Doręczenie korespondencji</span><span class="topic-link__desc">Osobiste doręczenie pism sądowych (60&nbsp;zł) i&nbsp;ustalenie adresu (40&nbsp;zł)</span></span>
               <svg class="topic-link__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </a></li>
           <li><a class="topic-link" href="./wzory-pism/">
@@ -467,11 +468,11 @@
               <svg class="topic-link__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </a></li>
           <li><a class="topic-link" href="./licytacje/">
-              <span class="topic-link__text"><span class="topic-link__title">Licytacje komornicze</span><span class="topic-link__desc">Obwieszczenia o licytacjach, rękojmia i udział w&nbsp;e-licytacji</span></span>
+              <span class="topic-link__text"><span class="topic-link__title">Licytacje komornicze</span><span class="topic-link__desc">Obwieszczenia o&nbsp;licytacjach, rękojmia i&nbsp;udział w&nbsp;<span class="nowrap">e-licytacji</span></span></span>
               <svg class="topic-link__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </a></li>
           <li class="topic-index__wide"><a class="topic-link" href="./kancelaria/">
-              <span class="topic-link__text"><span class="topic-link__title">O kancelarii, właściwość i RODO</span><span class="topic-link__desc">Wąbrzeźno, Radzyń Chełmiński, Dębowa Łąka, Książki, Płużnica, Ryńsk oraz dane instytucjonalne</span></span>
+              <span class="topic-link__text"><span class="topic-link__title">O&nbsp;kancelarii, właściwość i&nbsp;RODO</span><span class="topic-link__desc">Wąbrzeźno, Radzyń Chełmiński, Dębowa Łąka, Książki, Płużnica, Ryńsk oraz dane instytucjonalne</span></span>
               <svg class="topic-link__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
             </a></li>
         </ul>
@@ -497,19 +498,19 @@
                 </span>
               </summary>
               <div class="faq-item__body">
-                Kancelaria Komornicza nr&nbsp;II prowadzi postępowania na obszarze Sądu Rejonowego w&nbsp;Wąbrzeźnie: Miasto i Gmina Wąbrzeźno, Miasto i Gmina Radzyń Chełmiński oraz gminy Dębowa Łąka, Książki, Płużnica i Ryńsk. Z&nbsp;prawa wyboru komornika można skorzystać na całym obszarze Sądu Apelacyjnego w&nbsp;Gdańsku (art.&nbsp;10 ust.&nbsp;3 u.k.s.).
+                Kancelaria Komornicza nr&nbsp;II prowadzi postępowania na obszarze Sądu Rejonowego w&nbsp;Wąbrzeźnie: Miasto Wąbrzeźno, Miasto i&nbsp;Gmina Radzyń Chełmiński oraz gminy Dębowa Łąka, Książki, Płużnica i&nbsp;Ryńsk. Z&nbsp;prawa wyboru komornika można skorzystać na całym obszarze Sądu Apelacyjnego w&nbsp;Gdańsku (art.&nbsp;10 ust.&nbsp;3 u.k.s.).
               </div>
             </details>
 
             <details class="faq-item">
               <summary class="faq-item__summary">
-                <span>Jak złożyć wniosek o wszczęcie egzekucji?</span>
+                <span>Jak złożyć wniosek o&nbsp;wszczęcie egzekucji?</span>
                 <span class="faq-item__chevron" aria-hidden="true">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
               </summary>
               <div class="faq-item__body">
-                Należy pobrać wniosek ze&nbsp;strony <a href="./wzory-pism/">Wzory pism</a>, uzupełnić dane wierzyciela, dłużnika i świadczenia, własnoręcznie podpisać i złożyć wraz z&nbsp;oryginałem tytułu wykonawczego osobiście przy ul.&nbsp;Pułaskiego&nbsp;3/1 lub listem poleconym.
+                Należy pobrać wniosek ze&nbsp;strony <a href="./wzory-pism/">Wzory pism</a>, uzupełnić dane wierzyciela, dłużnika i&nbsp;świadczenia, własnoręcznie podpisać i&nbsp;złożyć wraz z&nbsp;oryginałem tytułu wykonawczego osobiście przy ul.&nbsp;Pułaskiego&nbsp;3/1 lub listem poleconym.
               </div>
             </details>
 
@@ -521,13 +522,13 @@
                 </span>
               </summary>
               <div class="faq-item__body">
-                Wpłaty należy kierować na rachunek w&nbsp;Alior Bank S.A.: <strong class="tabular" translate="no">22 2490 0005 0000 4600 4050 1895</strong> (SWIFT: <span translate="no">ALBPPLPW</span>). W&nbsp;tytule przelewu prosimy podać imię i nazwisko dłużnika (lub nazwę firmy) oraz sygnaturę akt sprawy.
+                Wpłaty należy kierować na rachunek w&nbsp;Alior Bank S.A.: <strong class="tabular" translate="no">22 2490 0005 0000 4600 4050 1895</strong> (SWIFT: <span translate="no">ALBPPLPW</span>). W&nbsp;tytule przelewu prosimy podać imię i&nbsp;nazwisko dłużnika (lub nazwę firmy) oraz sygnaturę akt sprawy.
               </div>
             </details>
 
             <details class="faq-item">
               <summary class="faq-item__summary">
-                <span>W jakie dni i godziny przyjmuje kancelaria oraz komornik?</span>
+                <span>W&nbsp;jakie dni i&nbsp;godziny przyjmuje kancelaria oraz komornik?</span>
                 <span class="faq-item__chevron" aria-hidden="true">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
@@ -539,7 +540,7 @@
 
             <details class="faq-item">
               <summary class="faq-item__summary">
-                <span>Czy egzekucja alimentów wiąże się z opłatami dla wierzyciela?</span>
+                <span>Czy egzekucja alimentów wiąże się z&nbsp;opłatami dla wierzyciela?</span>
                 <span class="faq-item__chevron" aria-hidden="true">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                 </span>
@@ -570,8 +571,8 @@
     <section class="section" id="mapa" aria-labelledby="mapa-heading">
       <div class="container">
         <div class="section__header section__header--inline">
-          <h2 class="section__title" id="mapa-heading">Dojazd i mapa</h2>
-          <a class="btn btn--brass btn--compact btn--maps" href="https://www.google.com/maps/dir/?api=1&amp;destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer" aria-label="Wyznacz trasę w Google Maps">
+          <h2 class="section__title" id="mapa-heading">Dojazd i&nbsp;mapa</h2>
+          <a class="btn btn--brass btn--compact btn--maps" href="https://www.google.com/maps/dir/?api=1&amp;destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer" aria-label="Wyznacz trasę w Google Maps (otwiera się w nowej karcie)">
             <span class="btn--maps__long">Wyznacz trasę w&nbsp;Google Maps</span>
             <span class="btn--maps__short" aria-hidden="true">Trasa w&nbsp;Google Maps</span>
           </a>
@@ -619,7 +620,7 @@
         <p class="map-modal__sub">ul.&nbsp;Pułaskiego&nbsp;3/1, 87-200 Wąbrzeźno — Karolina Pokora-Urbańska</p>
       </div>
       <div class="map-modal__header-actions">
-        <a class="btn btn--brass btn--compact" href="https://www.google.com/maps/dir/?api=1&amp;destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer" aria-label="Wyznacz trasę w Google Maps">
+        <a class="btn btn--brass btn--compact" href="https://www.google.com/maps/dir/?api=1&amp;destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer" aria-label="Wyznacz trasę w Google Maps (otwiera się w nowej karcie)">
           <span class="btn--maps__long">Wyznacz trasę w&nbsp;Google Maps</span>
           <span class="btn--maps__short" aria-hidden="true">Trasa w&nbsp;Google Maps</span>
         </a>
@@ -663,6 +664,6 @@
   <!-- Accessible live region for clipboard copy confirmation -->
   <div id="copy-toast" class="toast" role="status" aria-live="polite" data-visible="false"></div>
 
-  <script src="./app.js?v=21" defer></script>
+  <script src="./app.js?v=23" defer></script>
 </body>
 </html>
