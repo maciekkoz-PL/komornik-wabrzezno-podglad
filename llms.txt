@@ -10,7 +10,7 @@ Ostatnia aktualizacja: 2026-12-09
 - **Sąd właściwy:** Sąd Rejonowy w Wąbrzeźnie (apelacja gdańska)
 - **Samorząd zawodowy:** Krajowa Rada Komornicza (https://www.komornik.pl), Izba Komornicza w Gdańsku (https://izba.gdanska.komornik.pl)
 - **Adres:** ul. Pułaskiego 3/1, 87-200 Wąbrzeźno, Polska
-- **Współrzędne GPS:** 53.280361, 18.947833
+- **Współrzędne GPS:** 53.280423, 18.947634 (Plus Code: 7WJX+53 Wąbrzeźno)
 - **Telefon:** +48 798 604 934
 - **E-mail:** wabrzezno2@komornik.pl
 - **Skrytka ePUAP:** /KS_SR_Wabrzezno/domyslna
@@ -84,7 +84,7 @@ Ponadto wierzyciel ma prawo wyboru komornika na obszarze właściwości Sądu Ap
 ## Przydatne linki i potwierdzenia
 
 - [Strona główna kancelarii](https://wabrzezno-komornik.pl/)
-- [Dojazd i mapa Google](https://www.google.com/maps/dir/?api=1&destination=53.280361,18.947833)
+- [Dojazd i mapa Google](https://maps.app.goo.gl/shc6ti2JzGJ9Pe187)
 - [Sąd Rejonowy w Wąbrzeźnie](https://wabrzezno.sr.gov.pl)
 - [Portal Obwieszczeń i Licytacji Komorniczych](https://licytacje.komornik.pl)
 - [Krajowa Rada Komornicza](https://www.komornik.pl)
