@@ -260,11 +260,53 @@
         </div>
         <div class="help-band__actions">
           <a class="btn btn--brass" href="tel:+48798604934">Zadzwoń: +48 798 604 934</a>
-          <a class="btn btn--ghost-dark" href="../#kontakt">Adres i mapa dojazdu</a>
+          <button type="button" class="btn btn--brass" data-open-map-modal>Adres i mapa dojazdu</button>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Native Expandable Google Map Dialog -->
+  <dialog id="map-modal" class="map-modal" aria-labelledby="map-modal-title">
+    <div class="map-modal__header">
+      <div>
+        <h2 class="map-modal__title" id="map-modal-title">Kancelaria Komornicza nr&nbsp;II w&nbsp;Wąbrzeźnie</h2>
+        <p class="map-modal__sub">ul.&nbsp;Pułaskiego&nbsp;3/1, 87-200 Wąbrzeźno — Karolina Pokora-Urbańska</p>
+      </div>
+      <div class="map-modal__header-actions">
+        <a class="btn btn--brass btn--compact" href="https://www.google.com/maps/dir/?api=1&destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer">
+          Wyznacz trasę w Google Maps
+        </a>
+        <button type="button" id="close-map-modal" class="btn btn--primary btn--compact" aria-label="Zamknij powiększoną mapę">
+          Zamknij mapę
+        </button>
+      </div>
+    </div>
+    <div class="map-modal__frame-wrap">
+      <svg class="mini-map-box__fallback" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="1000" height="560" fill="#EAE6DC"/>
+        <path d="M740 0 C790 120, 860 185, 1000 220 L1000 0 Z" fill="#D5E3EB"/>
+        <rect x="60" y="340" width="210" height="150" rx="16" fill="#DCE5D7"/>
+        <path d="M-20 160 L1020 200" stroke="#FFFFFF" stroke-width="20"/>
+        <path d="M-20 340 L1020 310" stroke="#F6F5F0" stroke-width="14"/>
+        <path d="M310 -10 L360 580" stroke="#FFFFFF" stroke-width="16"/>
+        <path d="M525 -10 L495 580" stroke="#FFFFFF" stroke-width="20"/>
+        <circle cx="510" cy="285" r="30" fill="rgba(9, 26, 46, 0.14)"/>
+        <circle cx="510" cy="285" r="10" fill="#091A2E" stroke="#FFFFFF" stroke-width="4"/>
+        <rect x="340" y="216" width="340" height="40" rx="8" fill="#091A2E"/>
+        <text x="510" y="241" text-anchor="middle" fill="#F6F5F0" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">ul. Pułaskiego 3/1 — Kancelaria Komornicza</text>
+      </svg>
+      <iframe
+        id="map-modal-iframe"
+        class="map-modal__iframe"
+        title="Powiększona interaktywna mapa Google Kancelarii Komorniczej nr II w Wąbrzeźnie"
+        src="https://maps.google.com/maps?q=53.280361,18.947833+(Pu%C5%82askiego+3%2F1,+87-200+W%C4%85brze%C5%BAno)&ll=53.280361,18.947833&z=17&hl=pl&ie=UTF8&iwloc=B&output=embed"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container">

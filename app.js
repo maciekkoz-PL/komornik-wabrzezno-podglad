@@ -136,11 +136,20 @@
      ------------------------------------------------------------------------ */
   function initMapModal() {
     const modal = document.getElementById('map-modal');
-    const openBtn = document.getElementById('open-map-modal');
     const closeBtn = document.getElementById('close-map-modal');
-    if (!modal || !openBtn || !closeBtn) return;
+    const triggers = Array.from(document.querySelectorAll('#open-map-modal, [data-open-map-modal]'));
+    if (!modal || !closeBtn || !triggers.length) return;
 
-    function openModal() {
+    let lastTrigger = null;
+
+    function restoreFocus() {
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    }
+
+    function openModal(trigger) {
+      lastTrigger = trigger || document.activeElement;
       if (typeof modal.showModal === 'function') {
         modal.showModal();
       } else {
@@ -154,11 +163,13 @@
         modal.close();
       } else {
         modal.removeAttribute('open');
-        openBtn.focus();
+        restoreFocus();
       }
     }
 
-    openBtn.addEventListener('click', openModal);
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => openModal(btn));
+    });
     closeBtn.addEventListener('click', closeModal);
 
     modal.addEventListener('click', (e) => {
@@ -167,9 +178,7 @@
       }
     });
 
-    modal.addEventListener('close', () => {
-      openBtn.focus();
-    });
+    modal.addEventListener('close', restoreFocus);
   }
 
   /* ------------------------------------------------------------------------
@@ -208,11 +217,73 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     5. Crisp Mobile Touch & Finger-Press Feedback (.is-pressed)
+     ------------------------------------------------------------------------ */
+  function initTouchPressFeedback() {
+    document.addEventListener('touchstart', () => {}, { passive: true });
+
+    const selector = '.btn, .copy-btn, .topic-link, .nav-cta, .nav-toggle, .nav-mobile a';
+    let activeEl = null;
+    let activePointerId = null;
+    let releaseTimer = null;
+    let startX = 0;
+    let startY = 0;
+
+    function clearAllPressed() {
+      clearTimeout(releaseTimer);
+      releaseTimer = null;
+      activeEl = null;
+      activePointerId = null;
+      document.querySelectorAll('.is-pressed').forEach((node) => {
+        node.classList.remove('is-pressed');
+      });
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.button && e.button !== 0) return;
+      const el = e.target.closest(selector);
+      if (!el) return;
+      clearAllPressed();
+      activeEl = el;
+      activePointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      el.classList.add('is-pressed');
+    });
+
+    document.addEventListener('pointermove', (e) => {
+      if (!activeEl || e.pointerId !== activePointerId) return;
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 14) {
+        clearAllPressed();
+      }
+    });
+
+    document.addEventListener('pointerup', (e) => {
+      if (!activeEl || e.pointerId !== activePointerId) return;
+      const target = activeEl;
+      activeEl = null;
+      activePointerId = null;
+      clearTimeout(releaseTimer);
+      releaseTimer = setTimeout(() => {
+        target.classList.remove('is-pressed');
+      }, 220);
+    });
+
+    document.addEventListener('pointercancel', clearAllPressed);
+    window.addEventListener('pageshow', clearAllPressed);
+    window.addEventListener('blur', clearAllPressed);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) clearAllPressed();
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     updateOfficeStatus();
     setInterval(updateOfficeStatus, 60000);
     initCopyButtons();
     initMapModal();
     initMobileNav();
+    initTouchPressFeedback();
   });
 })();
