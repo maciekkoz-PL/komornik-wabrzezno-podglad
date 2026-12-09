@@ -774,6 +774,16 @@ dd {
   margin-bottom: 20px;
 }
 
+.section__header--inline {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn--maps__short {
+  display: none;
+}
+
 .section__title {
   font-size: clamp(1.65rem, 2.7vw, 2.15rem);
   line-height: 1.15;
@@ -1856,6 +1866,25 @@ dd {
 
   .section__header {
     margin-bottom: 10px;
+  }
+
+  .section__header--inline {
+    gap: 8px;
+  }
+
+  .btn--maps {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .btn--maps__long {
+    display: none;
+  }
+
+  .btn--maps__short {
+    display: inline;
   }
 
   .section__title {

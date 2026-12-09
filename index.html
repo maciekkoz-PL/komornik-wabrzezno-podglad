@@ -309,7 +309,7 @@
             <div class="plinth-footer">
               <button
                 type="button"
-                class="copy-btn copy-btn--ghost-dark"
+                class="copy-btn copy-btn--brass"
                 data-copy="/KS_SR_Wabrzezno/domyslna"
                 data-copy-label="adres skrytki ePUAP"
                 aria-label="Kopiuj adres skrytki ePUAP"
@@ -497,12 +497,11 @@
     <!-- 6. Dojazd i mapa (expandable mini Google Map) -->
     <section class="section" id="kontakt" aria-labelledby="kontakt-heading">
       <div class="container">
-        <div class="section__header">
-          <div>
-            <h2 class="section__title" id="kontakt-heading">Dojazd i mapa</h2>
-          </div>
-          <a class="btn btn--primary btn--compact" href="https://www.google.com/maps/dir/?api=1&destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer">
-            Wyznacz trasę w Google Maps
+        <div class="section__header section__header--inline">
+          <h2 class="section__title" id="kontakt-heading">Dojazd i mapa</h2>
+          <a class="btn btn--brass btn--compact btn--maps" href="https://www.google.com/maps/dir/?api=1&destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer" aria-label="Wyznacz trasę w Google Maps">
+            <span class="btn--maps__long">Wyznacz trasę w&nbsp;Google Maps</span>
+            <span class="btn--maps__short" aria-hidden="true">Trasa w&nbsp;Google Maps</span>
           </a>
         </div>
 
@@ -530,7 +529,7 @@
                 ></iframe>
 
                 <div class="mini-map-box__overlay">
-                  <button type="button" id="open-map-modal" class="btn btn--surface btn--compact">
+                  <button type="button" id="open-map-modal" class="btn btn--brass btn--compact">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
                     Powiększ mapę
                   </button>
