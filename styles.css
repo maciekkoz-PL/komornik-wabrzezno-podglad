@@ -1414,11 +1414,11 @@ dd {
   line-height: 1.38;
 }
 
-/* Architectural Hairline FAQ Grid */
+/* Architectural Hairline FAQ List (Single Column Globally) */
 .faq-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 32px;
+  grid-template-columns: 1fr;
+  gap: 0;
   align-items: start;
 }
 
@@ -1430,7 +1430,7 @@ dd {
   overflow: visible;
 }
 
-.faq-item:nth-child(-n+2) {
+.faq-item:first-child {
   border-top: 1px solid var(--hairline);
 }
 
@@ -1480,6 +1480,7 @@ dd {
 
 .faq-item__body {
   padding: 0 0 14px;
+  max-width: 78ch;
   font-size: 0.9rem;
   color: var(--ink-secondary);
   line-height: 1.55;
@@ -1502,7 +1503,7 @@ dd {
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  padding: 18px 20px;
+  padding: 18px;
 }
 
 .doc-row__title {
@@ -1521,8 +1522,8 @@ dd {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: flex-start;
+  gap: 6px;
   padding-top: 4px;
 }
 
@@ -1560,16 +1561,25 @@ dd {
 
 .doc-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-start;
-  gap: 8px;
+  gap: 6px;
 }
 
 .doc-actions .btn--compact {
-  padding: 9px 12px;
+  padding: 8px 10px;
   min-height: 44px;
-  font-size: 0.875rem;
+  gap: 5px;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.doc-actions .btn--compact svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
 .related-links {
@@ -1903,13 +1913,8 @@ dd {
 
   .panel-split,
   .doc-list,
-  .auction-band,
-  .faq-grid {
+  .auction-band {
     grid-template-columns: 1fr;
-  }
-
-  .faq-item:nth-child(2) {
-    border-top: 0;
   }
 }
 
