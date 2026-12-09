@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20">
+  <link rel="stylesheet" href="../styles.css?v=21">
 
   <!-- Structured Data (Schema.org for Google & AI Search / GEO) -->
   <script type="application/ld+json">
@@ -236,13 +236,25 @@
                   <span class="system-chip__name">PUE ZUS i CEIDG</span>
                   <span class="system-chip__desc">Płatnicy składek i ewidencja działalności.</span>
                 </div>
-                <div class="system-chip">
-                  <span class="system-chip__name" translate="no">e-Sąd (EPU) · ID 3142</span>
+                <div class="system-chip system-chip--wide">
+                  <span class="system-chip__name" translate="no"><span class="nowrap">e-Sąd</span> (EPU) · ID 3142</span>
                   <span class="system-chip__desc">Elektroniczne postępowanie upominawcze.</span>
                 </div>
-                <div class="system-chip">
-                  <span class="system-chip__name">ePUAP</span>
-                  <span class="system-chip__desc" translate="no">/KS_SR_Wabrzezno/domyslna</span>
+                <div class="system-chip system-chip--wide system-chip--row">
+                  <div>
+                    <span class="system-chip__name">ePUAP</span>
+                    <span class="system-chip__desc" translate="no">/KS_SR_Wabrzezno/domyslna</span>
+                  </div>
+                  <button
+                  type="button"
+                  class="copy-btn copy-btn--brass"
+                  data-copy="/KS_SR_Wabrzezno/domyslna"
+                  data-copy-label="adres skrytki ePUAP"
+                  aria-label="Kopiuj adres skrytki ePUAP"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span class="copy-btn__label">Kopiuj ePUAP</span>
+                </button>
                 </div>
               </div>
             </aside>
@@ -398,8 +410,9 @@
         <p class="map-modal__sub">ul.&nbsp;Pułaskiego&nbsp;3/1, 87-200 Wąbrzeźno — Karolina Pokora-Urbańska</p>
       </div>
       <div class="map-modal__header-actions">
-        <a class="btn btn--brass btn--compact" href="https://www.google.com/maps/dir/?api=1&destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer">
-          Wyznacz trasę w Google Maps
+        <a class="btn btn--brass btn--compact" href="https://www.google.com/maps/dir/?api=1&amp;destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer" aria-label="Wyznacz trasę w Google Maps">
+          <span class="btn--maps__long">Wyznacz trasę w&nbsp;Google Maps</span>
+          <span class="btn--maps__short" aria-hidden="true">Trasa w&nbsp;Google Maps</span>
         </a>
         <button type="button" id="close-map-modal" class="btn btn--primary btn--compact" aria-label="Zamknij powiększoną mapę">
           Zamknij mapę
@@ -424,7 +437,7 @@
         id="map-modal-iframe"
         class="map-modal__iframe"
         title="Powiększona interaktywna mapa Google Kancelarii Komorniczej nr II w Wąbrzeźnie"
-        src="https://maps.google.com/maps?q=53.280361,18.947833+(Pu%C5%82askiego+3%2F1,+87-200+W%C4%85brze%C5%BAno)&ll=53.280361,18.947833&z=17&hl=pl&ie=UTF8&iwloc=B&output=embed"
+        src="https://maps.google.com/maps?q=53.280361,18.947833+(Pu%C5%82askiego+3%2F1,+87-200+W%C4%85brze%C5%BAno)&amp;ll=53.280361,18.947833&amp;z=17&amp;hl=pl&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
         loading="lazy"
         allowfullscreen
         referrerpolicy="no-referrer-when-downgrade"
@@ -441,6 +454,6 @@
   <!-- Accessible live region for clipboard copy confirmation -->
   <div id="copy-toast" class="toast" role="status" aria-live="polite" data-visible="false"></div>
 
-  <script src="../app.js?v=20" defer></script>
+  <script src="../app.js?v=21" defer></script>
 </body>
 </html>

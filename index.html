@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20">
+  <link rel="stylesheet" href="./styles.css?v=21">
 
   <!-- Structured Data (Schema.org for Google & AI Search / GEO) -->
   <script type="application/ld+json">
@@ -222,7 +222,7 @@
           "name": "Na jaki rachunek wpłacić należność lub rękojmię?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Wpłaty należy kierować na rachunek w Alior Bank S.A.: 22 2490 0005 0000 4600 4050 1895 (SWIFT: ALBPPLPW ). W tytule przelewu prosimy podać imię i nazwisko dłużnika (lub nazwę firmy) oraz sygnaturę akt sprawy."
+            "text": "Wpłaty należy kierować na rachunek w Alior Bank S.A.: 22 2490 0005 0000 4600 4050 1895 (SWIFT: ALBPPLPW). W tytule przelewu prosimy podać imię i nazwisko dłużnika (lub nazwę firmy) oraz sygnaturę akt sprawy."
           }
         },
         {
@@ -390,7 +390,7 @@
           </div>
 
           <!-- Column 2: Rachunek bankowy -->
-          <div class="plinth-col">
+          <div class="plinth-col" id="rachunek">
             <div>
               <h2 class="plinth-col__title">Rachunek bankowy</h2>
               <div class="plinth-col__body">
@@ -416,7 +416,7 @@
           </div>
 
           <!-- Column 3: Godziny pracy -->
-          <div class="plinth-col">
+          <div class="plinth-col" id="godziny">
             <div>
               <h2 class="plinth-col__title">Godziny pracy kancelarii</h2>
               <div class="plinth-col__body">
@@ -429,7 +429,7 @@
               </div>
             </div>
             <div class="plinth-footer">
-              <span class="plinth-badge">Komornik przyjmuje interesantów w&nbsp;każdy wtorek</span>
+              <span class="plinth-badge">Komornik przyjmuje interesantów w&nbsp;każdy&nbsp;wtorek</span>
             </div>
           </div>
         </div>
@@ -571,7 +571,7 @@
       <div class="container">
         <div class="section__header section__header--inline">
           <h2 class="section__title" id="mapa-heading">Dojazd i mapa</h2>
-          <a class="btn btn--brass btn--compact btn--maps" href="https://www.google.com/maps/dir/?api=1&destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer" aria-label="Wyznacz trasę w Google Maps">
+          <a class="btn btn--brass btn--compact btn--maps" href="https://www.google.com/maps/dir/?api=1&amp;destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer" aria-label="Wyznacz trasę w Google Maps">
             <span class="btn--maps__long">Wyznacz trasę w&nbsp;Google Maps</span>
             <span class="btn--maps__short" aria-hidden="true">Trasa w&nbsp;Google Maps</span>
           </a>
@@ -595,7 +595,7 @@
                 <iframe
                   class="mini-map-box__iframe"
                   title="Mini-mapa Google lokalizacji kancelarii przy ul. Pułaskiego 3/1 w Wąbrzeźnie"
-                  src="https://maps.google.com/maps?q=53.280361,18.947833+(Pu%C5%82askiego+3%2F1,+87-200+W%C4%85brze%C5%BAno)&ll=53.280361,18.947833&z=17&hl=pl&ie=UTF8&iwloc=B&output=embed"
+                  src="https://maps.google.com/maps?q=53.280361,18.947833+(Pu%C5%82askiego+3%2F1,+87-200+W%C4%85brze%C5%BAno)&amp;ll=53.280361,18.947833&amp;z=17&amp;hl=pl&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
                   loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"
                 ></iframe>
@@ -619,8 +619,9 @@
         <p class="map-modal__sub">ul.&nbsp;Pułaskiego&nbsp;3/1, 87-200 Wąbrzeźno — Karolina Pokora-Urbańska</p>
       </div>
       <div class="map-modal__header-actions">
-        <a class="btn btn--brass btn--compact" href="https://www.google.com/maps/dir/?api=1&destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer">
-          Wyznacz trasę w Google Maps
+        <a class="btn btn--brass btn--compact" href="https://www.google.com/maps/dir/?api=1&amp;destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer" aria-label="Wyznacz trasę w Google Maps">
+          <span class="btn--maps__long">Wyznacz trasę w&nbsp;Google Maps</span>
+          <span class="btn--maps__short" aria-hidden="true">Trasa w&nbsp;Google Maps</span>
         </a>
         <button type="button" id="close-map-modal" class="btn btn--primary btn--compact" aria-label="Zamknij powiększoną mapę">
           Zamknij mapę
@@ -645,7 +646,7 @@
         id="map-modal-iframe"
         class="map-modal__iframe"
         title="Powiększona interaktywna mapa Google Kancelarii Komorniczej nr II w Wąbrzeźnie"
-        src="https://maps.google.com/maps?q=53.280361,18.947833+(Pu%C5%82askiego+3%2F1,+87-200+W%C4%85brze%C5%BAno)&ll=53.280361,18.947833&z=17&hl=pl&ie=UTF8&iwloc=B&output=embed"
+        src="https://maps.google.com/maps?q=53.280361,18.947833+(Pu%C5%82askiego+3%2F1,+87-200+W%C4%85brze%C5%BAno)&amp;ll=53.280361,18.947833&amp;z=17&amp;hl=pl&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
         loading="lazy"
         allowfullscreen
         referrerpolicy="no-referrer-when-downgrade"
@@ -662,6 +663,6 @@
   <!-- Accessible live region for clipboard copy confirmation -->
   <div id="copy-toast" class="toast" role="status" aria-live="polite" data-visible="false"></div>
 
-  <script src="./app.js?v=20" defer></script>
+  <script src="./app.js?v=21" defer></script>
 </body>
 </html>

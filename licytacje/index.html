@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20">
+  <link rel="stylesheet" href="../styles.css?v=21">
 
   <!-- Structured Data (Schema.org for Google & AI Search / GEO) -->
   <script type="application/ld+json">
@@ -220,7 +220,7 @@
           </div>
 
           <div class="auction-steps">
-            <h3 class="auction-steps__title">Jak wziąć udział w e-licytacji</h3>
+            <h3 class="auction-steps__title">Jak wziąć udział w&nbsp;<span class="nowrap">e-licytacji</span></h3>
             <ol>
               <li>Utwórz indywidualne konto uczestnika na portalu <strong>licytacje.komornik.pl</strong>.</li>
               <li>Zgłoś przystąpienie do przetargu najpóźniej na 2 dni robocze przed rozpoczęciem licytacji.</li>
@@ -237,7 +237,7 @@
       <div class="container">
         <div class="panel-split">
           <div class="prose">
-            <h2 id="rekojmia-heading">Zasady udziału w&nbsp;e-licytacji i&nbsp;wpłata rękojmi</h2>
+            <h2 id="rekojmia-heading">Zasady udziału w&nbsp;<span class="nowrap">e-licytacji</span> i&nbsp;wpłata rękojmi</h2>
             <p>
               Licytacje nieruchomości oraz ruchomości prowadzone przez Kancelarię Komorniczą nr&nbsp;II w&nbsp;Wąbrzeźnie odbywają się w&nbsp;trybie elektronicznym za pośrednictwem oficjalnego systemu Krajowej Rady Komorniczej (<a href="https://licytacje.komornik.pl/" target="_blank" rel="noopener noreferrer">licytacje.komornik.pl</a>) lub w&nbsp;trybie wskazanym w&nbsp;obwieszczeniu.
             </p>
@@ -247,7 +247,7 @@
             </p>
             <h3>Oględziny i&nbsp;przebieg przetargu</h3>
             <p>
-              Termin oględzin nieruchomości oraz sygnatura księgi wieczystej publikowane są każdorazowo w&nbsp;treści obwieszczenia. Zgodnie z&nbsp;art.&nbsp;986<sup>7</sup>&nbsp;k.p.c., jeżeli w&nbsp;ciągu 5&nbsp;minut przed planowanym końcem e-licytacji zgłoszono postąpienie, czas przetargu ulega automatycznemu przedłużeniu o&nbsp;kolejne 5&nbsp;minut.
+              Termin oględzin nieruchomości oraz sygnatura księgi wieczystej publikowane są każdorazowo w&nbsp;treści obwieszczenia. Zgodnie z&nbsp;art.&nbsp;986<sup>7</sup>&nbsp;k.p.c., jeżeli w&nbsp;ciągu 5&nbsp;minut przed planowanym końcem <span class="nowrap">e-licytacji</span> zgłoszono postąpienie, czas przetargu ulega automatycznemu przedłużeniu o&nbsp;kolejne 5&nbsp;minut.
             </p>
           </div>
 
@@ -339,8 +339,9 @@
         <p class="map-modal__sub">ul.&nbsp;Pułaskiego&nbsp;3/1, 87-200 Wąbrzeźno — Karolina Pokora-Urbańska</p>
       </div>
       <div class="map-modal__header-actions">
-        <a class="btn btn--brass btn--compact" href="https://www.google.com/maps/dir/?api=1&destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer">
-          Wyznacz trasę w Google Maps
+        <a class="btn btn--brass btn--compact" href="https://www.google.com/maps/dir/?api=1&amp;destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer" aria-label="Wyznacz trasę w Google Maps">
+          <span class="btn--maps__long">Wyznacz trasę w&nbsp;Google Maps</span>
+          <span class="btn--maps__short" aria-hidden="true">Trasa w&nbsp;Google Maps</span>
         </a>
         <button type="button" id="close-map-modal" class="btn btn--primary btn--compact" aria-label="Zamknij powiększoną mapę">
           Zamknij mapę
@@ -365,7 +366,7 @@
         id="map-modal-iframe"
         class="map-modal__iframe"
         title="Powiększona interaktywna mapa Google Kancelarii Komorniczej nr II w Wąbrzeźnie"
-        src="https://maps.google.com/maps?q=53.280361,18.947833+(Pu%C5%82askiego+3%2F1,+87-200+W%C4%85brze%C5%BAno)&ll=53.280361,18.947833&z=17&hl=pl&ie=UTF8&iwloc=B&output=embed"
+        src="https://maps.google.com/maps?q=53.280361,18.947833+(Pu%C5%82askiego+3%2F1,+87-200+W%C4%85brze%C5%BAno)&amp;ll=53.280361,18.947833&amp;z=17&amp;hl=pl&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
         loading="lazy"
         allowfullscreen
         referrerpolicy="no-referrer-when-downgrade"
@@ -382,6 +383,6 @@
   <!-- Accessible live region for clipboard copy confirmation -->
   <div id="copy-toast" class="toast" role="status" aria-live="polite" data-visible="false"></div>
 
-  <script src="../app.js?v=20" defer></script>
+  <script src="../app.js?v=21" defer></script>
 </body>
 </html>

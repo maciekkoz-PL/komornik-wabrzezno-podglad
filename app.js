@@ -13,6 +13,47 @@
      1. Live Office Status (Europe/Warsaw)
      Mon: 8:30–17:00 | Tue–Fri: 8:30–15:15 | Hidden when closed
      ------------------------------------------------------------------------ */
+  function getPolishHolidaySet(year) {
+    const a = year % 19;
+    const b = Math.floor(year / 100);
+    const c = year % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31);
+    const day = ((h + l - 7 * m + 114) % 31) + 1;
+
+    const fmt = (dt) => {
+      const mo = String(dt.getUTCMonth() + 1).padStart(2, '0');
+      const da = String(dt.getUTCDate()).padStart(2, '0');
+      return mo + '-' + da;
+    };
+    const addDays = (offset) => fmt(new Date(Date.UTC(year, month - 1, day + offset)));
+
+    return new Set([
+      '01-01', // Nowy Rok
+      '01-06', // Trzech Króli
+      '05-01', // Święto Pracy
+      '05-03', // Święto Konstytucji 3 Maja
+      '08-15', // Wniebowzięcie NMP
+      '11-01', // Wszystkich Świętych
+      '11-11', // Narodowe Święto Niepodległości
+      '12-24', // Wigilia Bożego Narodzenia
+      '12-25', // Boże Narodzenie (I dzień)
+      '12-26', // Boże Narodzenie (II dzień)
+      addDays(0),  // Wielkanoc
+      addDays(1),  // Poniedziałek Wielkanocny
+      addDays(49), // Zielone Świątki
+      addDays(60), // Boże Ciało
+    ]);
+  }
+
   function updateOfficeStatus() {
     const statusWrap = document.getElementById('office-status');
     const statusTextEl = document.getElementById('office-status-text');
@@ -22,13 +63,18 @@
     try {
       const parts = new Intl.DateTimeFormat('pl-PL', {
         timeZone: 'Europe/Warsaw',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
         weekday: 'short',
         hour: '2-digit',
         minute: '2-digit',
-        hour12: false,
+        hourCycle: 'h23',
       }).formatToParts(new Date());
 
       const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+      const year = parseInt(map.year, 10);
+      const mmdd = `${map.month}-${map.day}`;
       const day = (map.weekday || '').toLowerCase();
       const hour = parseInt(map.hour, 10);
       const minute = parseInt(map.minute, 10);
@@ -37,17 +83,19 @@
       let isOpen = false;
       let label = '';
 
-      if (day.startsWith('pon')) {
-        isOpen = mins >= 8 * 60 + 30 && mins < 17 * 60;
-        if (isOpen) label = 'Kancelaria czynna dziś do 17:00';
-      } else if (
-        day.startsWith('wt') ||
-        day.startsWith('śr') ||
-        day.startsWith('czw') ||
-        day.startsWith('pt')
-      ) {
-        isOpen = mins >= 8 * 60 + 30 && mins < 15 * 60 + 15;
-        if (isOpen) label = 'Kancelaria czynna dziś do 15:15';
+      if (!Number.isNaN(year) && !getPolishHolidaySet(year).has(mmdd)) {
+        if (day.startsWith('pon')) {
+          isOpen = mins >= 8 * 60 + 30 && mins < 17 * 60;
+          if (isOpen) label = 'Kancelaria czynna dziś do 17:00';
+        } else if (
+          day.startsWith('wt') ||
+          day.startsWith('śr') ||
+          day.startsWith('czw') ||
+          day.startsWith('pt')
+        ) {
+          isOpen = mins >= 8 * 60 + 30 && mins < 15 * 60 + 15;
+          if (isOpen) label = 'Kancelaria czynna dziś do 15:15';
+        }
       }
 
       if (isOpen) {
@@ -84,6 +132,7 @@
     document.querySelectorAll('[data-copy]').forEach((btn) => {
       const labelNode = btn.querySelector('.copy-btn__label');
       const originalText = labelNode ? labelNode.textContent : 'Kopiuj';
+      let btnTimer = null;
 
       btn.addEventListener('click', async () => {
         const value = btn.getAttribute('data-copy') || '';
@@ -120,7 +169,8 @@
           btn.setAttribute('data-copied', 'true');
           if (labelNode) labelNode.textContent = 'Skopiowano';
           showToast('Skopiowano: ' + label);
-          setTimeout(() => {
+          clearTimeout(btnTimer);
+          btnTimer = setTimeout(() => {
             btn.setAttribute('data-copied', 'false');
             if (labelNode) labelNode.textContent = originalText;
           }, 2200);
@@ -191,6 +241,7 @@
 
     function setOpen(open) {
       toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Zamknij menu nawigacji' : 'Otwórz menu nawigacji');
       drawer.setAttribute('data-open', String(open));
     }
 

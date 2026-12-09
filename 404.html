@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <base href="https://maciekkoz-pl.github.io/komornik-wabrzezno-podglad/">
+  <base href="/komornik-wabrzezno-podglad/">
   <meta name="theme-color" content="#091A2E">
   <title>Strona nie została znaleziona (404) — Komornik Wąbrzeźno</title>
   <meta name="description" content="Nie znaleziono żądanej strony w serwisie Kancelarii Komorniczej nr II w Wąbrzeźnie. Przejdź na stronę główną, do wzorów pism lub danych kontaktowych.">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://wabrzezno-komornik.pl/">
   <link rel="alternate" type="text/plain" href="./llms.txt" title="Informacje o kancelarii dla asystentów AI">
 
   <!-- Official Polish Crowned Eagle Favicon (Polski Orzeł w koronie) -->
@@ -37,10 +36,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20">
+  <link rel="stylesheet" href="./styles.css?v=21">
 
-  <!-- Structured Data (Schema.org for Google & AI Search / GEO) -->
-  
 </head>
 <body>
   <a class="skip-link" href="#main-content">Przejdź do głównej treści</a>
@@ -140,7 +137,7 @@
       <div class="page-hero__plinth" aria-hidden="true"></div>
     </section>
 
-    <section class="section page-content" aria-label="Pomocne odnośniki">
+    <section class="section section--paper page-content" aria-label="Pomocne odnośniki">
       <div class="container">
         <ul class="topic-index">
           <li><a class="topic-link" href="./">
@@ -157,6 +154,14 @@
           </a></li>
           <li><a class="topic-link" href="./dla-dluznika/">
             <span class="topic-link__text"><span class="topic-link__title">Dla dłużnika</span><span class="topic-link__desc">Numer konta do wpłat, kwota wolna i kontakt</span></span>
+            <svg class="topic-link__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+          </a></li>
+          <li><a class="topic-link" href="./alimenty/">
+            <span class="topic-link__text"><span class="topic-link__title">Egzekucja alimentów</span><span class="topic-link__desc">Egzekucja świadczeń alimentacyjnych bez opłat dla wierzyciela</span></span>
+            <svg class="topic-link__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+          </a></li>
+          <li><a class="topic-link" href="./kancelaria/">
+            <span class="topic-link__text"><span class="topic-link__title">O kancelarii i właściwość</span><span class="topic-link__desc">Obszar właściwości Sądu Rejonowego w Wąbrzeźnie i RODO</span></span>
             <svg class="topic-link__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
           </a></li>
         </ul>
@@ -185,8 +190,9 @@
         <p class="map-modal__sub">ul.&nbsp;Pułaskiego&nbsp;3/1, 87-200 Wąbrzeźno — Karolina Pokora-Urbańska</p>
       </div>
       <div class="map-modal__header-actions">
-        <a class="btn btn--brass btn--compact" href="https://www.google.com/maps/dir/?api=1&destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer">
-          Wyznacz trasę w Google Maps
+        <a class="btn btn--brass btn--compact" href="https://www.google.com/maps/dir/?api=1&amp;destination=53.280361,18.947833" target="_blank" rel="noopener noreferrer" aria-label="Wyznacz trasę w Google Maps">
+          <span class="btn--maps__long">Wyznacz trasę w&nbsp;Google Maps</span>
+          <span class="btn--maps__short" aria-hidden="true">Trasa w&nbsp;Google Maps</span>
         </a>
         <button type="button" id="close-map-modal" class="btn btn--primary btn--compact" aria-label="Zamknij powiększoną mapę">
           Zamknij mapę
@@ -211,7 +217,7 @@
         id="map-modal-iframe"
         class="map-modal__iframe"
         title="Powiększona interaktywna mapa Google Kancelarii Komorniczej nr II w Wąbrzeźnie"
-        src="https://maps.google.com/maps?q=53.280361,18.947833+(Pu%C5%82askiego+3%2F1,+87-200+W%C4%85brze%C5%BAno)&ll=53.280361,18.947833&z=17&hl=pl&ie=UTF8&iwloc=B&output=embed"
+        src="https://maps.google.com/maps?q=53.280361,18.947833+(Pu%C5%82askiego+3%2F1,+87-200+W%C4%85brze%C5%BAno)&amp;ll=53.280361,18.947833&amp;z=17&amp;hl=pl&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
         loading="lazy"
         allowfullscreen
         referrerpolicy="no-referrer-when-downgrade"
@@ -228,6 +234,6 @@
   <!-- Accessible live region for clipboard copy confirmation -->
   <div id="copy-toast" class="toast" role="status" aria-live="polite" data-visible="false"></div>
 
-  <script src="./app.js?v=20" defer></script>
+  <script src="./app.js?v=21" defer></script>
 </body>
 </html>
